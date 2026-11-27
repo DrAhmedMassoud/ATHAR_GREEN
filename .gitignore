@@ -1,0 +1,33 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python runtime files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local test / generated output
+_site/
+site-artifact/
+*.log
+
+# User exports and backups: do not commit institution records
+backups/
+exports/
+athar-*.json
+athar_*.json
+*-backup-*.json
+*.backup.json

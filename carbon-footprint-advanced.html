@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#073f38" />
+  <meta name="description" content="حساب ومتابعة البصمة الكربونية للمؤسسات – النطاقان الأول والثاني." />
+  <title>البصمة الكربونية | أثر أخضر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261125-carbon-phase1" />
+  <link rel="stylesheet" href="assets/legal-catalog.css?v=20261124-footer-nav-final-8" />
+  <link rel="stylesheet" href="assets/platform-generalization.css?v=20261124-general-1" />
+  <link rel="stylesheet" href="carbon-footprint.css?v=20261125-phase1-3-tabs-calculator" />
+  <script defer src="script.js?v=20261124-info1"></script>
+  <script defer src="assets/carbon-factors.js?v=20261125-factors-3"></script>
+  <script defer src="carbon-footprint.js?v=20261125-phase1-3-tabs-calculator"></script>
+</head>
+<body class="inner-page carbon-page" id="top">
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="أثر أخضر - الرئيسية">
+      <span class="brand-mark" aria-hidden="true"><svg fill="none" viewBox="0 0 48 48"><path d="M37.7 8.4C24.3 8.1 13.1 12.1 9.2 21.3c-2.2 5.3.2 11.2 5.4 12.8 5.8 1.8 11.8-2.4 14.5-8.2 2.2-4.8 3-10.4 8.6-17.5Z" fill="currentColor"></path><path d="M8.3 39.2c6.3-9 13.2-14.1 22.9-18.7" stroke="#D8F477" stroke-linecap="round" stroke-width="2.4"></path></svg></span>
+      <span class="brand-copy"><strong>أثر أخضر</strong><small>منصة الإدارة والرصد البيئي للمؤسسات</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-controls="primaryNav" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="primary-nav" id="primaryNav" aria-label="القائمة الرئيسية">
+      <a class="nav-link" href="index.html">الرئيسية</a>
+      <a class="nav-link" href="index.html#environment-areas">المجالات البيئية</a>
+      <a class="nav-link" href="lectures.html">محاضرات</a>
+      <a class="nav-link" href="laws.html">التشريعات البيئية</a><a class="nav-link" href="activities-aspects.html">الأنشطة والجوانب البيئية</a>
+      <a class="nav-link" href="readings.html">خريطة القراءات البيئية</a>
+      <a class="nav-link active" href="carbon-footprint.html">البصمة الكربونية</a>
+    </nav>
+    <a class="header-cta" href="carbon-footprint.html">الحاسبة المبسطة <span aria-hidden="true">&swarrow;</span></a>
+  </div>
+</header>
+
+<main class="carbon-main">
+  <section class="carbon-hero">
+    <div class="container carbon-hero-inner">
+      <div class="carbon-hero-copy">
+        <div class="eyebrow"><span></span> إدارة الانبعاثات &middot; المرحلة الأولى</div>
+        <h1>البصمة <em>الكربونية.</em></h1>
+        <p>جرد انبعاثات غازات الاحتباس الحراري للمؤسسة، بدايةً من المصادر المباشرة والطاقة المشتراة، وفق منهجية موثقة.</p>
+        <div class="carbon-hero-pills"><span>Scope 1 · انبعاثات مباشرة</span><span>Scope 2 · طاقة مشتراة</span><span>الوحدة: tCO₂e</span></div>
+      </div>
+      <div class="carbon-hero-art" aria-hidden="true">
+        <div class="carbon-art-orbit orbit-one"></div><div class="carbon-art-orbit orbit-two"></div>
+        <div class="carbon-art-core"><b>CO₂e</b><small>CARBON INVENTORY</small></div>
+        <span class="carbon-art-node node-one">S1</span><span class="carbon-art-node node-two">S2</span><span class="carbon-art-node node-three">GWP</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="carbon-workspace section-space" id="carbonWorkspace">
+    <div class="container">
+      <div class="carbon-context-card">
+        <div class="carbon-context-heading">
+          <div class="carbon-section-icon">⌂</div>
+          <div><h2>حدود المؤسسة وفترة الجرد</h2><p>اختر المؤسسة وحدد فترة التقرير وطريقة تجميع الانبعاثات قبل تسجيل بيانات النشاط.</p></div>
+        </div>
+        <div class="carbon-context-grid">
+          <label>المؤسسة
+            <select class="carbon-control" id="carbonInstitution"><option value="">تحميل المؤسسات…</option></select>
+          </label>
+          <label>بداية فترة التقرير<input class="carbon-control" id="periodStart" type="date" value="2026-01-01" /></label>
+          <label>نهاية فترة التقرير<input class="carbon-control" id="periodEnd" type="date" value="2026-12-31" /></label>
+          <label>منهج تحديد الحدود التنظيمية
+            <select class="carbon-control" id="boundaryApproach">
+              <option value="operational-control">السيطرة التشغيلية</option>
+              <option value="financial-control">السيطرة المالية</option>
+              <option value="equity-share">حصة الملكية</option>
+            </select>
+          </label>
+          <label class="carbon-context-notes">ملاحظات حدود الجرد (اختياري)<input class="carbon-control" id="boundaryNotes" maxlength="500" placeholder="اذكر المواقع أو العمليات المشمولة عند الحاجة" /></label>
+          <div class="carbon-context-action"><button class="carbon-button carbon-button-primary" id="saveInventoryBtn" type="button">حفظ حدود الجرد</button><span id="inventoryStatus" role="status">اختر المؤسسة لحفظ إعدادات الجرد.</span></div>
+        </div>
+        <div class="carbon-boundary-note"><b>ما المقصود بحدود الجرد؟</b> تحدد طريقة السيطرة أو حصة الملكية الأجزاء التي تدخل في جرد الانبعاثات. يجب تطبيق الاختيار نفسه باتساق على فترة التقرير. لا يضيف النظام تلقائيًا فروعًا أو مواقع غير محددة. تحفظ بيانات البصمة في قاعدة محلية منفصلة عن قاعدة القراءات الأصلية، داخل المتصفح والجهاز المستخدم.</div>
+      </div>
+
+      <div class="carbon-kpi-grid" aria-live="polite">
+        <article class="carbon-kpi carbon-kpi-total"><span>إجمالي البصمة المحسوبة</span><strong id="totalEmissions">—</strong><small>طن مكافئ ثاني أكسيد الكربون tCO₂e</small><i>CO₂e</i></article>
+        <article class="carbon-kpi"><span>النطاق الأول · Scope 1</span><strong id="scope1Total">—</strong><small>انبعاثات مباشرة</small><i>S1</i></article>
+        <article class="carbon-kpi"><span>النطاق الثاني · Scope 2</span><strong id="scope2Total">—</strong><small>الطاقة المشتراة</small><i>S2</i></article>
+        <article class="carbon-kpi"><span>سجلات النشاط</span><strong id="activityCount">0</strong><small>سجلات ضمن فترة الجرد</small><i>▤</i></article>
+      </div>
+
+      <nav class="carbon-tabs" role="tablist" aria-label="أقسام البصمة الكربونية">
+        <a class="carbon-tab active" href="#carbonOverviewPanel" role="tab" aria-controls="carbonOverviewPanel" aria-selected="true" data-carbon-tab="overview">ملخص الجرد</a>
+        <a class="carbon-tab" href="#carbonScope1Panel" role="tab" aria-controls="carbonScope1Panel" aria-selected="false" data-carbon-tab="scope1">النطاق الأول · Scope 1</a>
+        <a class="carbon-tab" href="#carbonScope2Panel" role="tab" aria-controls="carbonScope2Panel" aria-selected="false" data-carbon-tab="scope2">النطاق الثاني · Scope 2</a>
+        <a class="carbon-tab" href="#carbonFactorsPanel" role="tab" aria-controls="carbonFactorsPanel" aria-selected="false" data-carbon-tab="factors">معاملات الانبعاث</a>
+      </nav>
+
+      <section class="carbon-panel active" id="carbonOverviewPanel" data-carbon-panel="overview">
+        <div class="carbon-panel-heading"><div><div class="section-kicker"><span>الملخص</span><i></i></div><h2>صورة الانبعاثات المسجلة</h2><p>يظهر الإجمالي فقط بعد اعتماد حدود الجرد وإضافة بيانات النشاط.</p></div><span class="carbon-live-tag">تحديث تلقائي</span></div>
+        <div class="carbon-overview-grid">
+          <article class="carbon-summary-card"><div class="carbon-summary-top"><span>النطاق الأول</span><b>Scope 1</b></div><strong id="overviewScope1">—</strong><small>طن CO₂e · الوقود والتسربات المباشرة</small><div class="carbon-meter"><i id="scope1Meter"></i></div></article>
+          <article class="carbon-summary-card"><div class="carbon-summary-top"><span>النطاق الثاني</span><b>Scope 2</b></div><strong id="overviewScope2">—</strong><small>طن CO₂e · الطاقة المشتراة</small><div class="carbon-meter"><i id="scope2Meter"></i></div></article>
+        </div>
+        <div class="carbon-records-section">
+          <div class="carbon-panel-heading compact"><div><h3>سجل بيانات النشاط</h3><p>كل سجل يحتفظ بمعامل الانبعاث ومصدره المستخدم وقت الحساب.</p></div><span id="recordCountLabel" class="carbon-row-count">0 سجل</span></div>
+          <div id="activityRecords" class="carbon-record-list"><div class="carbon-empty">اختر مؤسسة واحفظ حدود الجرد لبدء تسجيل بيانات النشاط.</div></div>
+        </div>
+      </section>
+
+      <section class="carbon-panel" id="carbonScope1Panel" data-carbon-panel="scope1">
+        <div class="carbon-panel-heading"><div><div class="section-kicker"><span>انبعاثات مباشرة</span><i></i></div><h2>النطاق الأول · Scope 1</h2><p>مصادر تملكها المؤسسة أو تسيطر عليها: احتراق الوقود الثابت، احتراق وقود المركبات، وتسرب غازات التبريد.</p></div><span class="carbon-scope-mark scope1-mark">S1</span></div>
+        <div class="carbon-form-grid">
+          <form class="carbon-entry-card" id="scope1FuelForm">
+            <input type="hidden" name="recordId" />
+            <div class="carbon-form-title"><span class="carbon-form-icon">♨</span><div><h3>احتراق الوقود</h3><p>مولدات، غلايات، أفران أو مركبات مملوكة/مسيطر عليها.</p></div></div>
+            <label>نوع مصدر الاحتراق<select class="carbon-control" name="combustionType" id="combustionType"><option value="stationary">احتراق ثابت · مولدات / غلايات / أفران</option><option value="mobile">احتراق متحرك · مركبات المؤسسة</option></select></label>
+            <label>نوع الوقود والمعامل المرجعي<select class="carbon-control" name="fuelFactor" id="fuelFactor" required></select></label>
+            <label>شهر الاستهلاك<input class="carbon-control" name="activityMonth" type="month" required /></label>
+            <label>استهلاك الوقود بعد تحويله للطاقة الحرارية الصافية (GJ)<input class="carbon-control" name="quantity" type="number" min="0.000001" step="any" placeholder="أدخل استهلاك الوقود بوحدة GJ" required /></label>
+            <label>المصدر / المعدة (اختياري)<input class="carbon-control" name="sourceName" maxlength="120" placeholder="مثال: مولد المبنى الرئيسي" /></label>
+            <label>مرجع المستند (اختياري)<input class="carbon-control" name="evidence" maxlength="120" placeholder="رقم الفاتورة أو سجل الوقود" /></label>
+            <label>ملاحظات (اختياري)<textarea class="carbon-control" name="notes" rows="2" maxlength="400" placeholder="أي توضيح متعلق ببيانات النشاط"></textarea></label>
+            <div class="carbon-factor-hint" id="fuelFactorHint"></div>
+            <div class="carbon-form-actions"><button class="carbon-button carbon-button-primary" type="submit">حفظ بيانات النشاط وحساب الانبعاثات</button><button class="carbon-button carbon-button-quiet" type="reset">تفريغ الحقول</button></div>
+            <p class="carbon-form-status" id="fuelFormStatus" role="status"></p>
+          </form>
+          <form class="carbon-entry-card" id="refrigerantForm">
+            <input type="hidden" name="recordId" />
+            <div class="carbon-form-title"><span class="carbon-form-icon">❄</span><div><h3>تسرب غازات التبريد</h3><p>انبعاثات هاربة من وحدات التكييف والتبريد الخاضعة لسيطرة المؤسسة.</p></div></div>
+            <label>نوع غاز التبريد<select class="carbon-control" name="refrigerant" id="refrigerantSelect" required></select></label>
+            <label>شهر التسرب<input class="carbon-control" name="activityMonth" type="month" required /></label>
+            <label>كمية الغاز المتسربة (kg)<input class="carbon-control" name="quantity" type="number" min="0.000001" step="any" placeholder="كتلة الغاز المتسرب بالكيلوجرام" required /></label>
+            <label>الوحدة / المعدة (اختياري)<input class="carbon-control" name="sourceName" maxlength="120" placeholder="مثال: وحدة تكييف مركزية رقم 2" /></label>
+            <label>طريقة تقدير التسرب<select class="carbon-control" name="leakageMethod"><option value="measured">قياس / سجل فني موثق لكمية التسرب</option><option value="recharge-proxy">كمية إعادة الشحن كمؤشر بديل بعد إصلاح التسرب</option><option value="mass-balance">ميزان كتلي / جرد شحنة وسيط التبريد</option></select></label>
+            <label>مرجع المستند (اختياري)<input class="carbon-control" name="evidence" maxlength="120" placeholder="تقرير الصيانة أو سجل إعادة الشحن" /></label>
+            <label>ملاحظات (اختياري)<textarea class="carbon-control" name="notes" rows="2" maxlength="400" placeholder="أي توضيح متعلق ببيانات التسرب"></textarea></label>
+            <div class="carbon-factor-hint" id="refrigerantFactorHint"></div>
+            <div class="carbon-form-actions"><button class="carbon-button carbon-button-primary" type="submit">حفظ بيانات التسرب وحساب الانبعاثات</button><button class="carbon-button carbon-button-quiet" type="reset">تفريغ الحقول</button></div>
+            <p class="carbon-form-status" id="refrigerantFormStatus" role="status"></p>
+          </form>
+        </div>
+        <div class="carbon-method-note"><b>وحدة الوقود GJ:</b> يعتمد معامل IPCC على الطاقة الحرارية الصافية. لا تدخل اللترات أو الأمتار المكعبة مباشرة على أنها GJ؛ استخدم بيانات القيمة الحرارية الصافية من المورد لتحويل الاستهلاك إلى GJ. لا يفترض النظام كثافة أو قيمة حرارية محلية من تلقاء نفسه. كما أن قائمة وسائط التبريد تغطي الغازات الظاهرة فقط؛ لا تختر غازًا بديلًا عند عدم تطابق النوع.</div>
+      </section>
+
+      <section class="carbon-panel" id="carbonScope2Panel" data-carbon-panel="scope2">
+        <div class="carbon-panel-heading"><div><div class="section-kicker"><span>طاقة مشتراة</span><i></i></div><h2>النطاق الثاني · Scope 2</h2><p>الطاقة المشتراة والمستهلكة داخل حدود المؤسسة: كهرباء أو بخار أو تدفئة أو تبريد. لا يحسب النظام أي نوع دون معامل مناسب موثق.</p></div><span class="carbon-scope-mark scope2-mark">S2</span></div>
+        <form class="carbon-entry-card carbon-scope2-form" id="scope2Form">
+          <input type="hidden" name="recordId" />
+          <div class="carbon-form-title"><span class="carbon-form-icon">⚡</span><div><h3>الطاقة المشتراة</h3><p>الكهرباء أو البخار أو التدفئة أو التبريد التي تشتريها المؤسسة وتستهلكها.</p></div></div>
+          <div class="carbon-scope2-grid">
+            <label>نوع الطاقة المشتراة<select class="carbon-control" name="energyType" id="scope2EnergyType"><option value="electricity">كهرباء مشتراة</option><option value="steam">بخار مشتَرى</option><option value="heat">تدفئة / حرارة مشتراة</option><option value="cooling">تبريد مشتَرى</option></select></label>
+            <label>شهر الاستهلاك<input class="carbon-control" name="activityMonth" type="month" required /></label>
+            <label><span id="scope2QuantityLabel">استهلاك الكهرباء (kWh)</span><input class="carbon-control" name="quantity" type="number" min="0.000001" step="any" placeholder="من الفاتورة أو سجل المورد" required /></label>
+          </div>
+          <label id="scope2FactorModeWrap">طريقة معامل الانبعاث<select class="carbon-control" name="factorMode" id="electricityFactorMode"><option value="custom" selected>معامل موثق من مصدر مناسب (إدخال يدوي)</option><option value="regional-reference">AFEX 2023 – مرجع استرشادي (Combined Margin)</option></select></label>
+          <div id="customElectricityFactorFields" class="carbon-custom-factor-fields" hidden>
+            <label><span id="customFactorLabel">المعامل (kg CO₂e/kWh)</span><input class="carbon-control" name="customFactor" type="number" min="0.000001" step="any" placeholder="قيمة المعامل من المصدر الموثق" /></label>
+            <label>مصدر المعامل<input class="carbon-control" name="customFactorSource" maxlength="180" placeholder="اسم الجهة / التقرير / الإصدار" /></label>
+            <label>سنة المعامل<input class="carbon-control" name="customFactorYear" type="number" min="1990" max="2100" step="1" placeholder="مثال: 2025" /></label>
+            <label>أساس / منهج المعامل (اختياري)<input class="carbon-control" name="customFactorMethod" maxlength="180" placeholder="كما ورد في المرجع أو بيانات المورد" /></label>
+          </div>
+          <label>مرجع المستند (اختياري)<input class="carbon-control" name="evidence" maxlength="120" placeholder="رقم الفاتورة أو تقرير المورد" /></label>
+          <label>ملاحظات (اختياري)<textarea class="carbon-control" name="notes" rows="2" maxlength="400" placeholder="أي توضيح متعلق باستهلاك الطاقة"></textarea></label>
+          <div class="carbon-factor-hint" id="electricityFactorHint"></div>
+          <div class="carbon-form-actions"><button class="carbon-button carbon-button-primary" type="submit">حفظ بيانات الطاقة وحساب الانبعاثات</button><button class="carbon-button carbon-button-quiet" type="reset">تفريغ الحقول</button></div>
+          <p class="carbon-form-status" id="scope2FormStatus" role="status"></p>
+        </form>
+        <div class="carbon-method-note"><b>ملاحظة المنهج:</b> يسجل النظام منهج المعامل المستخدم مع كل عملية. لا يستخدم النظام AFEX 2023 تلقائيًا. يمكن اختياره يدويًا كمرجع استرشادي منشور لمصر بطريقة Combined Margin فقط؛ وهو ليس متوسط شبكة رسميًا حديثًا مؤكدًا للاستخدام المؤسسي Location-based. الأفضل استخدام معامل شبكة مناسب موثق للفترة والدولة قبل اعتماد تقرير رسمي. لا يحسب هذا الإصدار نتيجة Market-based تعاقدية منفصلة.</div>
+      </section>
+
+      <section class="carbon-panel" id="carbonFactorsPanel" data-carbon-panel="factors">
+        <div class="carbon-panel-heading"><div><div class="section-kicker"><span>التوثيق</span><i></i></div><h2>مكتبة معاملات الانبعاث</h2><p>كل معامل محفوظ مع مصدره ونطاق صلاحيته، وتُحفظ نسخة منه داخل كل سجل نشاط عند الحساب.</p></div></div>
+        <section class="carbon-calculator-card" aria-labelledby="carbonCalculatorTitle">
+          <div class="carbon-calculator-heading">
+            <div><span class="carbon-calculator-kicker">مثال تفاعلي لا يحفظ بيانات</span><h3 id="carbonCalculatorTitle">حاسبة توضيحية لمعاملات الانبعاث</h3><p>غيّر نوع النشاط والكمية لترى كيف يحوّل النظام بيانات النشاط إلى انبعاثات غازات ثم إلى CO₂e.</p></div>
+            <span class="carbon-calculator-stamp">DEMO</span>
+          </div>
+          <div class="carbon-calculator-controls">
+            <label>نوع المثال
+              <select class="carbon-control" id="demoCalculationType">
+                <option value="stationary" selected>وقود ثابت · مثال الغاز الطبيعي</option>
+                <option value="mobile">وقود مركبات</option>
+                <option value="refrigerant">غاز تبريد متسرب</option>
+                <option value="electricity">كهرباء مشتراة · مثال توضيحي</option>
+              </select>
+            </label>
+            <label id="demoFactorWrap">نوع الوقود / المعامل
+              <select class="carbon-control" id="demoFactorSelect"></select>
+            </label>
+            <label id="demoQuantityWrap"><span id="demoQuantityLabel">كمية الطاقة الحرارية الصافية (GJ)</span>
+              <input class="carbon-control" id="demoQuantity" type="number" min="0.000001" step="any" value="2" />
+            </label>
+            <label id="demoElectricityFactorWrap" hidden>معامل الكهرباء في المثال (kg CO₂e/kWh)
+              <input class="carbon-control" id="demoElectricityFactor" type="number" min="0.000001" step="any" value="0.4499" />
+            </label>
+          </div>
+          <div id="demoCalculatorResult" class="carbon-calculator-result" aria-live="polite"></div>
+          <div class="carbon-calculator-footnote"><b>طريقة الحساب:</b> في احتراق الوقود تُحسب كتلة كل غاز من (كمية الطاقة GJ × معامل الغاز kg/TJ ÷ 1,000)، ثم تُضرب كتلتا CH₄ وN₂O في GWP100 (27 و273 على الترتيب) وتُجمع مع CO₂. في غاز التبريد: الكتلة المتسربة × GWP100. وفي الكهرباء: kWh × معامل الكهرباء. هذه الحاسبة تعليمية فقط؛ لا تحفظ سجلًا ولا تجعل معامل AFEX اختيارًا افتراضيًا لسجلات المؤسسة.</div>
+        </section>
+        <div class="carbon-factor-library" id="carbonFactorLibrary"></div>
+        <div class="carbon-sources-card"><h3>المراجع المنهجية</h3><div id="carbonSourcesList" class="carbon-sources-list"></div></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-main">
+    <a class="brand footer-brand" href="index.html"><span aria-hidden="true" class="brand-mark"><svg fill="none" viewBox="0 0 48 48"><path d="M37.7 8.4C24.3 8.1 13.1 12.1 9.2 21.3c-2.2 5.3.2 11.2 5.4 12.8 5.8 1.8 11.8-2.4 14.5-8.2 2.2-4.8 3-10.4 8.6-17.5Z" fill="currentColor"></path><path d="M8.3 39.2c6.3-9 13.2-14.1 22.9-18.7" stroke="#D8F477" stroke-linecap="round" stroke-width="2.4"></path></svg></span><span class="brand-copy"><strong>أثر أخضر</strong><small>منصة الإدارة والرصد البيئي للمؤسسات</small></span></a>
+    <p>جرد انبعاثات غازات الاحتباس الحراري ومتابعة البصمة الكربونية.</p>
+    <a class="back-top" href="#top">العودة للأعلى &uarr;</a>
+  </div>
+  <div class="container footer-bottom"><span>&copy; <span id="currentYear">2026</span> أثر أخضر</span><a class="developer-credit" dir="ltr" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ahmedmustafamassoud@gmail.com&amp;su=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%A3%D8%AB%D8%B1%20%D8%A3%D8%AE%D8%B6%D8%B1" target="_blank" rel="noopener noreferrer" title="مراسلة المطوّر عبر Gmail">Developed by Dr Ahmed Mustafa Massoud</a></div>
+</footer>
+<div class="carbon-toast-region" id="carbonToastRegion" aria-live="polite"></div>
+<script src="assets/i18n-ui.js"></script><script src="assets/i18n-data.js"></script><script src="assets/i18n.js"></script>
+</body>
+</html>

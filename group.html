@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#073f38" name="theme-color"/>
+<meta content="تفاصيل المؤشرات والقراءات البيئية ومراجعها للمؤسسة أو المنشأة." name="description"/>
+<title>تفاصيل المجموعة البيئية | أثر أخضر</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css?v=20261124-info1" rel="stylesheet"/>
+<link href="readings.css?v=20261125-remove-applicability-modal-1" rel="stylesheet"/>
+<link href="group.css?v=20261125-remove-applicability-1" rel="stylesheet"/>
+<script defer="" src="assets/environmental-matrix.js?v=20261124-reference-approval-122"></script>
+<script defer="" src="monitoring-tools.js?v=20261125-no-applicability-gates-1"></script>
+<script defer="" src="assets/indicator-info.js?v=20261124-reference-approval-122"></script>
+<script defer="" src="group.js?v=20261126-ind4"></script>
+<link href="assets/ui-polish.css?v=20261125-reference-cards-layout-2" rel="stylesheet"/>
+<link href="assets/legal-catalog.css?v=20261124-footer-nav-final-8" rel="stylesheet"/>
+<link href="assets/platform-generalization.css?v=20261124-general-1" rel="stylesheet"/>
+<link href="assets/indicator-cards.css?v=20261126-ind5" rel="stylesheet"/></head>
+<body class="inner-page group-page" id="top">
+<header class="site-header" id="top">
+<div class="container header-inner">
+<a aria-label="أثر أخضر - الرئيسية" class="brand" href="index.html">
+<span aria-hidden="true" class="brand-mark"><svg fill="none" viewbox="0 0 48 48"><path d="M37.7 8.4C24.3 8.1 13.1 12.1 9.2 21.3c-2.2 5.3.2 11.2 5.4 12.8 5.8 1.8 11.8-2.4 14.5-8.2 2.2-4.8 3-10.4 8.6-17.5Z" fill="currentColor"></path><path d="M8.3 39.2c6.3-9 13.2-14.1 22.9-18.7" stroke="#D8F477" stroke-linecap="round" stroke-width="2.4"></path></svg></span>
+<span class="brand-copy"><strong>أثر أخضر</strong><small>منصة الإدارة والرصد البيئي للمؤسسات</small></span>
+</a>
+<button aria-controls="primaryNav" aria-expanded="false" aria-label="فتح القائمة" class="menu-toggle" id="menuToggle" type="button"><span></span><span></span><span></span></button>
+<nav aria-label="القائمة الرئيسية" class="primary-nav" id="primaryNav"><a class="nav-link" href="index.html">الرئيسية</a><a class="nav-link" href="index.html#environment-areas">المجالات البيئية</a><a class="nav-link" href="lectures.html">محاضرات</a><a class="nav-link" href="laws.html">التشريعات البيئية</a><a class="nav-link" href="activities-aspects.html">الأنشطة والجوانب البيئية</a><a class="nav-link active" href="readings.html">خريطة القراءات البيئية</a><a class="nav-link" href="carbon-footprint.html">البصمة الكربونية</a></nav>
+<a class="header-cta" href="readings.html">&larr; العودة إلى المجموعات</a>
+</div>
+</header>
+<main class="group-main">
+<section class="group-hero" id="groupHero">
+<div aria-hidden="true" class="group-hero-photo" id="groupHeroPhoto"></div>
+<div aria-hidden="true" class="group-hero-overlay"></div>
+<div class="container group-hero-inner">
+<div class="group-hero-copy">
+<div class="group-breadcrumb"><a href="readings.html">خريطة القراءات البيئية</a><span>&lsaquo;</span><span id="groupBreadcrumb">المجموعة</span></div>
+<div class="group-hero-kicker"><span class="group-hero-icon" id="groupHeroIcon"></span><span id="groupHeroNumber">المجموعة</span></div>
+<h1 id="groupTitle">تفاصيل المجموعة البيئية</h1>
+<p id="groupDescription">المؤشرات والقراءات المطلوبة وفق المصفوفة الفنية المرجعية المعتمدة.</p>
+<div class="group-hero-stats"><span id="groupIndicatorCount">&mdash; مؤشر</span><span id="groupReferenceCount">&mdash; قيد مرجعي مرتبط</span></div>
+</div>
+<div class="group-hero-institution">
+<label for="institutionSelect">المؤسسة الحالية</label>
+<select class="control-select" id="institutionSelect"><option value="">لا يوجد ملف مؤسسة محدد</option></select>
+<button class="action-button action-primary" id="addInstitutionBtn" type="button">＋ إضافة مؤسسة</button><button class="action-button action-light" disabled="" id="editInstitutionBtn" type="button">تعديل بيانات المؤسسة</button>
+<small id="institutionHint">اختر مؤسسة لربط القراءات بها.</small>
+</div>
+</div>
+</section>
+<section class="group-content section-space">
+<div class="container">
+<div class="group-indicators-heading">
+<div><div class="section-kicker"><span>المصفوفة الفنية المعتمدة</span><i></i></div><h2>المؤشرات والقراءات المطلوبة</h2><p>كل مؤشر له وصف وسياق قياس ووحدة، ويمكن فتح قيمه المرجعية ومصدرها بشكل مستقل.</p></div>
+<div class="group-indicator-count" id="indicatorSummary">&mdash;</div>
+</div>
+<div aria-live="polite" class="group-indicator-list" id="indicatorList"></div>
+<section class="group-analytics-panel" id="groupAnalyticsPanel">
+<div class="group-analytics-heading"><div><div class="section-kicker"><span>تحليل القراءات</span><i></i></div><h2>اتجاه النتائج المسجلة</h2><p>يعرض الرسم القراءات الرقمية المتجانسة في الوحدة وفترة القياس فقط. لا تُخلط الفترات أو الوحدات المختلفة.</p></div><div class="chart-filters"><label>المؤشر<select class="control-select" id="chartIndicatorSelect"></select></label><label>فترة القياس<select class="control-select" id="chartBasisSelect"></select></label><label>نقطة القياس<select class="control-select" id="chartLocationSelect"></select></label></div></div>
+<div class="chart-summary" id="groupChartSummary"></div>
+<div aria-live="polite" class="group-chart-wrap" id="groupChart"><div class="chart-empty">اختر مؤسسة وسجّل قراءتين رقميتين متجانستين على الأقل لعرض الاتجاه.</div></div>
+</section>
+<section class="group-alerts-panel" id="groupAlertsPanel">
+<div class="group-alerts-heading"><div><div class="section-kicker"><span>التنبيهات والمتابعة</span><i></i></div><h2>مواعيد القياس والمراجعات</h2><p>مواعيد المتابعة هنا يحددها مسؤول المؤسسة يدويًا؛ لا يفترض النظام دورية قياس غير موثقة.</p></div><a class="action-button action-light" href="readings.html?view=reports">عرض كل التنبيهات والتقارير</a></div>
+<div class="group-alert-list" id="groupAlerts"><div class="chart-empty">اختر مؤسسة لعرض المواعيد والتنبيهات الخاصة بها.</div></div>
+</section>
+<section class="unmapped-reference-section" hidden="" id="unmappedReferenceSection"><div class="unmapped-reference-heading"><div><div class="section-kicker"><span>حفظ جميع قيود المصفوفة</span><i></i></div><h2>مراجع إضافية لم تُربط بمؤشر محدد</h2><p>هذه القيود موجودة في المصفوفة، لكن لم يُعثر على مؤشر مطابق لها في قائمة المجموعة الحالية؛ نعرضها للمراجعة دون ربط تلقائي.</p></div><span class="unmapped-count" id="unmappedReferenceCount"></span></div><div class="unmapped-reference-list" id="unmappedReferenceList"></div></section>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container footer-main">
+<a class="brand footer-brand" href="index.html"><span aria-hidden="true" class="brand-mark"><svg fill="none" viewbox="0 0 48 48"><path d="M37.7 8.4C24.3 8.1 13.1 12.1 9.2 21.3c-2.2 5.3.2 11.2 5.4 12.8 5.8 1.8 11.8-2.4 14.5-8.2 2.2-4.8 3-10.4 8.6-17.5Z" fill="currentColor"></path><path d="M8.3 39.2c6.3-9 13.2-14.1 22.9-18.7" stroke="#D8F477" stroke-linecap="round" stroke-width="2.4"></path></svg></span><span class="brand-copy"><strong>أثر أخضر</strong><small>منصة الإدارة والرصد البيئي للمؤسسات</small></span></a>
+<p>منصة لإدارة الأداء البيئي ومتابعة القراءات والمراجع والتقارير.</p>
+<a class="back-top" href="#top">العودة للأعلى &uarr;</a>
+</div>
+<div class="container footer-bottom">
+<span>&copy; <span id="currentYear">2026</span> أثر أخضر</span>
+<a class="developer-credit" dir="ltr" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ahmedmustafamassoud@gmail.com&amp;su=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%A3%D8%AB%D8%B1%20%D8%A3%D8%AE%D8%B6%D8%B1" target="_blank" rel="noopener noreferrer" title="مراسلة المطوّر عبر Gmail">Developed by Dr Ahmed Mustafa Massoud</a>
+</div>
+</footer>
+<dialog class="app-dialog reference-dialog" id="referenceDialog">
+<form class="dialog-close-form" method="dialog"><button aria-label="إغلاق" class="dialog-close">&times;</button></form>
+<div class="dialog-heading"><span class="dialog-symbol">&sect;</span><div><h2 id="referenceDialogTitle">القيمة المرجعية</h2><p id="referenceDialogSubtitle">القيم المسجلة ومصادرها كما وردت في المصفوفة.</p></div></div>
+<div aria-label="تفاصيل المرجع" class="reference-dialog-tabs" role="tablist"><button aria-selected="true" class="reference-tab active" data-reference-tab="value" type="button">القيمة المرجعية</button><button aria-selected="false" class="reference-tab" data-reference-tab="source" type="button">المصدر والتوثيق</button></div>
+<div class="reference-dialog-content" id="referenceDialogContent"></div>
+</dialog>
+<dialog aria-labelledby="indicatorInfoTitle" class="app-dialog indicator-info-dialog" id="indicatorInfoDialog">
+<form class="dialog-close-form" method="dialog"><button aria-label="إغلاق" class="dialog-close">&times;</button></form>
+<div class="dialog-heading"><span aria-hidden="true" class="dialog-symbol">ⓘ</span><div><h2 id="indicatorInfoTitle">معلومات عامة عن المؤشر</h2><p id="indicatorInfoSubtitle"></p></div></div>
+<div class="indicator-info-content" id="indicatorInfoContent"></div>
+<div class="dialog-actions"><button class="action-button action-light" data-close-dialog="indicatorInfoDialog" type="button">إغلاق</button></div>
+</dialog>
+<dialog class="app-dialog reading-dialog" id="readingDialog">
+<form class="dialog-close-form" method="dialog"><button aria-label="إغلاق" class="dialog-close">&times;</button></form>
+<div class="dialog-heading"><span class="dialog-symbol">▤</span><div><h2 id="readingDialogTitle">تسجيل قراءة</h2><p id="readingDialogContext"></p></div></div>
+<form class="dialog-form" id="readingForm">
+<input name="indicatorId" type="hidden"/><input name="readingId" type="hidden"/>
+<label>القيمة المقاسة<input class="form-control" inputmode="decimal" name="value" placeholder="أدخل القيمة كما وردت في تقرير القياس" required=""/></label>
+<div class="dialog-two-col"><label>وحدة القياس<input class="form-control" name="unit" required=""/></label><label>تاريخ القياس<input class="form-control" name="date" required="" type="date"/></label></div>
+<label>فترة المتوسط / أساس القياس<input class="form-control" maxlength="120" name="measurementBasis" placeholder="مثال: 24 ساعة، متوسط سنوي، شهري، عينة لحظية" required=""/></label>
+<label>المرجع المستخدم للمقارنة (اختياري)<select class="form-control" id="readingReferenceSelect" name="referenceId"><option value="">لا تربط القراءة بمرجع الآن</option></select></label>
+<label class="reference-confirm-label"><input name="referenceScopeConfirmed" type="checkbox" value="yes"/> أؤكد أن نطاق المرجع ونقطة القياس والوحدة وفترة القياس مناسبة لهذه القراءة.</label><label class="reference-confirm-label"><input name="measurementMethodConfirmed" type="checkbox" value="yes"/> راجعت طريقة أخذ العينة أو الاختبار وأؤكد توافقها مع المرجع المختار.</label>
+<label>موقع / نقطة القياس<input class="form-control" maxlength="180" name="location" placeholder="حدد الموقع أو نقطة أخذ العينة" required=""/></label>
+<label>المعمل / جهة القياس (اختياري)<input class="form-control" maxlength="180" name="lab" placeholder="اسم المعمل أو الجهة"/></label>
+<div class="dialog-two-col"><label>رقم العينة (اختياري)<input class="form-control" maxlength="100" name="sampleId" placeholder="رقم العينة في تقرير المعمل"/></label><label>طريقة أخذ العينة<select class="form-control" name="samplingMethod"><option value="">لم تسجل</option><option value="عينة يدوية">عينة يدوية</option><option value="عينة مركبة">عينة مركبة</option><option value="قياس موقعي مباشر">قياس موقعي مباشر</option><option value="رصد مستمر">رصد مستمر</option><option value="أخرى">أخرى / موضحة بالملاحظات</option></select></label></div>
+<label>طريقة الاختبار / كود الطريقة أو المواصفة (اختياري للحفظ، مطلوب لتفعيل المقارنة الآلية)<input class="form-control" maxlength="180" name="testMethod" placeholder="كما وردت في تقرير المعمل أو جهاز القياس"/></label>
+<div class="dialog-two-col"><label>جهاز القياس / الطراز (اختياري)<input class="form-control" maxlength="160" name="device"/></label><label>تاريخ آخر معايرة (اختياري)<input class="form-control" name="calibrationDate" type="date"/></label></div>
+<div class="dialog-two-col"><label>رقم اعتماد المعمل (اختياري)<input class="form-control" maxlength="140" name="labAccreditation"/></label><label>نطاق اعتماد المعمل (اختياري)<input class="form-control" maxlength="180" name="labScope" placeholder="الملوث / الاختبار / طريقة القياس"/></label></div>
+<label>مرجع الإثبات أو رقم التقرير (اختياري)<input class="form-control" maxlength="220" name="evidence" placeholder="رقم تقرير، اسم مرفق، أو رابط داخلي"/></label>
+<label hidden="" id="readingEditReasonWrap">سبب تعديل القراءة (إلزامي عند تعديل سجل محفوظ)<input class="form-control" maxlength="300" name="editReason" placeholder="اشرح سبب التعديل باختصار"/></label>
+<label>ملاحظات (اختياري)<textarea class="form-control" maxlength="700" name="notes" rows="2"></textarea></label>
+<p class="form-warning">أي تنبيه مرجعي آلي هو إشارة للمراجعة فقط. لا يصدر النظام حكم مطابقة أو مخالفة نهائيًا، وتظل مطابقة النطاق وطريقة القياس مسؤولية المراجع المختص.</p>
+<div class="dialog-actions"><button class="action-button action-primary" type="submit">حفظ القراءة</button><button class="action-button action-light" data-close-dialog="readingDialog" type="button">إلغاء</button></div>
+<p class="dialog-status" id="readingFormStatus" role="status"></p>
+</form>
+</dialog>
+<dialog class="app-dialog plan-dialog" id="planDialog">
+<form class="dialog-close-form" method="dialog"><button aria-label="إغلاق" class="dialog-close">&times;</button></form>
+<div class="dialog-heading"><span class="dialog-symbol">◷</span><div><h2 id="planDialogTitle">تحديد موعد متابعة</h2><p id="planDialogContext">موعد يدخله مسؤول المؤسسة، وليس دورية مفروضة تلقائيًا.</p></div></div>
+<form class="dialog-form" id="planForm">
+<input name="indicatorId" type="hidden"/>
+<label>موعد القياس أو المتابعة التالي<input class="form-control" name="dueDate" required="" type="date"/></label>
+<label>المسؤول عن المتابعة (اختياري)<input class="form-control" maxlength="160" name="responsible" placeholder="اسم المسؤول أو الإدارة"/></label>
+<label>ملاحظة تشغيلية (اختياري)<textarea class="form-control" maxlength="500" name="note" placeholder="سبب الموعد أو تفاصيل التنسيق" rows="2"></textarea></label>
+<p class="form-warning">لن يستنتج النظام موعدًا أو تكرارًا من القانون أو المؤشر. أدخل الموعد وفق خطة الرصد المعتمدة بالمؤسسة.</p>
+<div class="dialog-actions"><button class="action-button action-primary" type="submit">حفظ موعد المتابعة</button><button class="action-button action-light" id="clearPlanBtn" type="button">إلغاء الموعد</button><button class="action-button action-light" data-close-dialog="planDialog" type="button">إغلاق</button></div>
+<p class="dialog-status" id="planFormStatus" role="status"></p>
+</form>
+</dialog>
+<dialog class="app-dialog institution-dialog" id="institutionDialog">
+<form class="dialog-close-form" method="dialog"><button aria-label="إغلاق" class="dialog-close">&times;</button></form>
+<div class="dialog-heading"><span class="dialog-symbol">⌂</span><div><h2 id="institutionDialogTitle">إضافة مؤسسة</h2><p>بيانات المؤسسة ومرافقها.</p></div></div>
+<form class="dialog-form" id="institutionForm">
+<input name="institutionId" type="hidden"/>
+<label>الاسم الرسمي للمؤسسة<input class="form-control" maxlength="140" name="name" placeholder="مثال: شركة أو مصنع أو مستشفى" required=""/></label>
+<div class="dialog-two-col"><label>نوع المؤسسة<select class="form-control" name="type"><option value="شركة / منشأة صناعية">شركة / منشأة صناعية</option><option value="منشأة تجارية أو خدمية">منشأة تجارية أو خدمية</option><option value="منشأة صحية">منشأة صحية</option><option value="منشأة فندقية أو سياحية">منشأة فندقية أو سياحية</option><option value="جهة حكومية">جهة حكومية</option><option value="مؤسسة تعليمية">مؤسسة تعليمية</option><option value="منشأة زراعية">منشأة زراعية</option><option value="مخزن أو مركز لوجستي">مخزن أو مركز لوجستي</option><option value="منشأة أخرى">منشأة أخرى</option><option value="مدرسة">مدرسة</option><option value="جامعة">جامعة</option><option value="معهد">معهد</option><option value="حضانة">حضانة</option><option value="مدرسة فنية / تدريبية">مدرسة فنية / تدريبية</option><option value="مؤسسة تعليمية أخرى">مؤسسة تعليمية أخرى</option></select></label><label>المحافظة / الموقع<input class="form-control" maxlength="100" name="location" placeholder="مثال: القاهرة"/></label></div>
+<label>ملاحظات تعريفية (اختياري)<textarea class="form-control" maxlength="700" name="notes" placeholder="وصف مختصر للموقع أو الأنشطة الرئيسية" rows="3"></textarea></label>
+<div class="institution-profile-block">
+<h3>المرافق والأنشطة ومصادر التأثير المحتملة</h3>
+<p>حدد المرافق الموجودة فعليًا في المؤسسة.</p>
+<div class="profile-activity-grid">
+<label>المعامل ومختبرات التحليل<select class="form-control" name="activity_laboratories"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>الورش والتدريب العملي<select class="form-control" name="activity_workshops"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>المطابخ والمقاصف<select class="form-control" name="activity_kitchens"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>العيادة أو الخدمات الطبية<select class="form-control" name="activity_clinic"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>مولدات الكهرباء<select class="form-control" name="activity_generators"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>غلايات أو أفران احتراق<select class="form-control" name="activity_boilers"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>تخزين الوقود<select class="form-control" name="activity_fuelStorage"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>تخزين مواد كيميائية<select class="form-control" name="activity_chemicalStorage"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>محطة معالجة أو رفع صرف<select class="form-control" name="activity_wastewaterPlant"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>آبار أو مصادر مياه جوفية<select class="form-control" name="activity_wells"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>حمام سباحة أو نشاط مائي<select class="form-control" name="activity_pool"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>وحدات تكييف وتبريد مركزية<select class="form-control" name="activity_refrigeration"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>أسطول أو مركبات مملوكة<select class="form-control" name="activity_fleet"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>مساحات خضراء وري<select class="form-control" name="activity_greenAreas"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>موقع ساحلي أو نشاط بحري<select class="form-control" name="activity_coastal"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+<label>مخزن تجميع مخلفات<select class="form-control" name="activity_wasteStorage"><option value="unknown">لم يتم التحديد</option><option value="yes">موجود</option><option value="no">غير موجود</option></select></label>
+</div>
+<label>تفاصيل مصادر التأثير أو المرافق (اختياري)<textarea class="form-control" maxlength="1200" name="activityDetails" placeholder="صف المصدر وموقعه ونوع الوقود أو المادة أو طريقة التصريف عند انطباق ذلك." rows="3"></textarea></label>
+</div>
+<div class="dialog-actions"><button class="action-button action-primary" type="submit">حفظ المؤسسة</button><button class="action-button action-light" data-close-dialog="institutionDialog" type="button">إلغاء</button></div>
+<p class="dialog-status" id="institutionFormStatus" role="status"></p>
+</form>
+</dialog>
+<div aria-live="polite" class="toast-region" id="toastRegion"></div>
+<script defer="" src="script.js?v=20261124-info1"></script>
+<script id="footer-year-fallback">document.querySelectorAll("#currentYear").forEach(el=>{el.textContent=String(new Date().getFullYear())});</script>
+<script src="assets/i18n-ui.js"></script><script src="assets/i18n-data.js"></script><script src="assets/i18n.js"></script>
+</body>
+</html>
