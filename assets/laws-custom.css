@@ -1,0 +1,32 @@
+/* أثر أخضر – إضافة تشريع */
+.law-tools{flex-wrap:wrap}
+.law-add-btn{background:#13856d;color:#fff;border:0;border-radius:14px;padding:0 22px;min-height:48px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.law-add-btn:hover{background:#0e6b58}
+.law-mine{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0 0;font-size:14px;color:#33463f}
+.law-mine[hidden]{display:none}
+.law-mine button{background:none;border:0;color:#13856d;font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:underline}
+.law-card-custom{border-top:4px solid #13856d}
+.custom-badge{background:#d8f477!important;color:#073f38!important;font-weight:800}
+.law-card-actions .danger{color:#b4443a;background:none;border:0;font:inherit;cursor:pointer;font-weight:700}
+.law-card-actions button.resource-text-link{background:none;border:0;font:inherit;cursor:pointer;color:#13856d;font-weight:700}
+.law-add-dialog{border:0;border-radius:24px;padding:0;width:min(680px,calc(100% - 24px));box-shadow:0 30px 80px rgba(7,63,56,.38);color:#1d2b28}
+.law-add-dialog::backdrop{background:rgba(7,40,35,.55)}
+.law-add-dialog form{padding:24px;display:flex;flex-direction:column;gap:14px;max-height:88vh;overflow:auto}
+.law-add-dialog header{display:flex;justify-content:space-between;align-items:center}
+.law-add-dialog h3{margin:0;font-size:22px;color:#073f38}
+.law-add-dialog .x{border:0;background:#eef4f1;border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:16px}
+.law-add-dialog .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.law-add-dialog label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13.5px}
+.law-add-dialog .full{grid-column:1/-1}
+.law-add-dialog input,.law-add-dialog select,.law-add-dialog textarea{font:inherit;font-weight:400;padding:11px 13px;border:1.5px solid #cfe0da;border-radius:12px;background:#fff;color:#1d2b28;width:100%;box-sizing:border-box}
+.law-add-dialog input:focus,.law-add-dialog select:focus,.law-add-dialog textarea:focus{outline:2px solid #13856d;border-color:transparent}
+.law-add-note{margin:0;font-size:12.5px;color:#4a5f5a;line-height:1.8}
+.law-add-err{margin:0;background:#ffe9d2;color:#8a3b00;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13.5px}
+.law-add-dialog footer{display:flex;gap:10px;justify-content:flex-end}
+.law-add-dialog footer button{font:inherit;font-weight:800;border-radius:12px;padding:11px 22px;cursor:pointer;border:1.5px solid #13856d}
+.law-add-dialog .primary{background:#13856d;color:#fff}.law-add-dialog .ghost{background:#fff;color:#073f38}
+@media(max-width:620px){.law-add-dialog .grid{grid-template-columns:1fr}.law-add-btn{width:100%}}
+.law-search-row{display:flex;gap:12px;align-items:stretch;width:100%}
+.law-search-row .law-search-wrap{flex:1;min-width:0}
+.law-mine{margin:0 0 4px}
+@media(max-width:620px){.law-search-row{flex-direction:column}}

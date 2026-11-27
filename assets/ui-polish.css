@@ -1,0 +1,443 @@
+/* UI polish: improved legibility, tabs, dialogs and report filters */
+:root {
+  --ui-ink: #173f36;
+  --ui-muted: #526e62;
+  --ui-line: #d5e7de;
+  --ui-soft: #edf6f1;
+  --ui-deep: #0d7056;
+}
+
+/* Slightly larger and stronger text without changing the visual identity. */
+body.inner-page { color: var(--ui-ink); }
+.inner-page .nav-link { font-size: 15px; font-weight: 700; }
+.inner-page .control-select,
+.inner-page .form-control { font-size: 15px; font-weight: 600; color: #214d40; }
+.inner-page .action-button { min-height: 47px; font-size: 14px; font-weight: 800; }
+
+/* Workspace tabs: visible background for inactive and active tabs. */
+.workspace-tabs {
+  gap: 8px;
+  padding: 7px;
+  background: #e8f2ed;
+  border: 1px solid #d2e4db;
+  box-shadow: inset 0 1px 2px rgba(18, 68, 51, .04);
+}
+.workspace-tab {
+  min-height: 46px;
+  padding: 11px 17px;
+  background: #f7fbf8;
+  border: 1px solid #dbeae2;
+  color: #365f4e;
+  font-size: 14px;
+  font-weight: 800;
+}
+.workspace-tab:hover { background: #fff; border-color: #b8d8c8; color: #145b43; }
+.workspace-tab.active {
+  background: #0e7056;
+  border-color: #0e7056;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(14, 112, 86, .18);
+}
+.workspace-tab.active span { background: rgba(255,255,255,.18); color: #fff; }
+
+/* Indicator action buttons: consistent height, weight and spacing. */
+.indicator-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 9px;
+}
+.indicator-actions button {
+  min-width: 0;
+  min-height: 47px;
+  padding: 10px 13px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.indicator-actions .indicator-record-btn { background: #0d7056; color: #fff; border-color: #0d7056; }
+.indicator-actions .indicator-reference-btn { background: #e3f1e9; color: #145f43; border-color: #cfe4d8; }
+.indicator-actions .indicator-info-btn { background: #e9f2f8; color: #245d80; border-color: #cfe0ed; }
+.indicator-actions .indicator-history-btn,
+.indicator-actions .indicator-plan-btn { background: #edf3f6; color: #3d6276; border-color: #dce7ed; }
+.indicator-actions button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Dialogs: keep title/close controls in place while the body scrolls. */
+.app-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: min(88vh, 920px);
+  padding: 22px 24px 20px;
+  border-color: #cfe3d9;
+}
+.app-dialog > .dialog-close-form { position: absolute; top: 15px; left: 15px; z-index: 20; }
+.app-dialog > .dialog-close-form .dialog-close {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #d6e8de;
+  background: #eaf4ee;
+  color: #245c48;
+  font-size: 24px;
+  font-weight: 700;
+}
+.app-dialog > .dialog-heading {
+  position: relative;
+  top: auto;
+  z-index: 10;
+  flex: 0 0 auto;
+  margin: 0 0 13px;
+  padding: 4px 0 15px 52px;
+  border-bottom: 1px solid #dfece5;
+  background: #fff;
+}
+.app-dialog > .dialog-heading h2 { color: #123f35; font-size: 21px; font-weight: 800; line-height: 1.5; }
+.app-dialog > .dialog-heading p { color: #526e62; font-size: 13px; font-weight: 600; line-height: 1.8; }
+.app-dialog .dialog-symbol { width: 48px; height: 48px; background: #e4f2e9; color: #087d70; }
+
+/* Only the dialog content scrolls; heading remains visible. */
+.reference-dialog-content,
+.indicator-info-content,
+.app-dialog > .dialog-form {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 2px 0 8px 5px;
+}
+.app-dialog > .dialog-form { display: grid; align-content: start; }
+.indicator-info-dialog > .dialog-actions {
+  flex: 0 0 auto;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #e5eee9;
+  background: #fff;
+}
+
+/* Reference tabs: visible background and strong active state. */
+.reference-dialog-tabs {
+  position: relative;
+  z-index: 9;
+  flex: 0 0 auto;
+  display: flex;
+  gap: 9px;
+  margin: 0 0 14px;
+  padding: 6px;
+  border: 1px solid #d4e5dc;
+  border-radius: 13px;
+  background: #eaf3ee;
+}
+.reference-tab {
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #d8e8df;
+  border-radius: 10px;
+  background: #f8fbf9;
+  color: #345f4d;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.reference-tab:hover { background: #fff; border-color: #a9cfba; }
+.reference-tab.active {
+  background: #0d7056;
+  border-color: #0d7056;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(13,112,86,.17);
+}
+
+/* Clearer reference cards and source links. */
+.reference-dialog-content { gap: 12px; }
+.reference-record { border-color: #d1e3d9; box-shadow: 0 3px 12px rgba(18,71,51,.035); }
+.reference-record-head { padding: 14px 16px; background: #edf6f1; }
+.reference-record-head h3 { color: #174b3d; font-size: 16px; font-weight: 800; }
+.reference-type { padding: 6px 10px; font-size: 12px; font-weight: 800; }
+.reference-value-panel, .reference-source-panel { padding: 18px; }
+.reference-big-value { font-size: clamp(27px, 3.2vw, 35px); color: #0e6047; }
+.reference-field-grid { gap: 10px; }
+.reference-field { padding: 13px 14px; background: #f0f6f2; color: #365c4b; font-size: 14px; font-weight: 600; line-height: 1.9; }
+.reference-field b { color: #174c39; font-size: 13px; font-weight: 800; }
+.reference-note-box, .reference-association-note { font-size: 13px; font-weight: 600; line-height: 1.9; }
+.reference-source-title { font-size: 17px; font-weight: 800; color: #164d3b; }
+.reference-source-name { font-size: 15px; color: #294f3f; }
+.reference-open-link { min-height: 46px; padding: 10px 17px; font-size: 14px; }
+.reference-no-link { font-size: 13px; }
+.reference-empty-state { font-size: 15px; }
+
+/* Indicator information modal: clearer hierarchy and readable source cards. */
+.indicator-info-dialog { width: min(800px, calc(100% - 24px)); }
+.indicator-info-content { gap: 13px; }
+.indicator-info-intro { padding: 18px 20px; }
+.indicator-info-unit { padding: 6px 11px; font-size: 13px; }
+.indicator-info-intro p { color: #244f40; font-size: 16px; font-weight: 600; line-height: 2; }
+.indicator-info-section { padding: 16px 18px; }
+.indicator-info-section h3, .indicator-info-sources h3 { color: #155b40; font-size: 16px; font-weight: 800; }
+.indicator-info-section h3 span { width: 29px; height: 29px; flex-basis: 29px; font-size: 11px; }
+.indicator-info-section p { color: #3d5e50; font-size: 15px; font-weight: 500; line-height: 2; }
+.indicator-info-sources { padding: 16px 18px; }
+.indicator-info-source { padding: 13px 14px; border-color: #dbe9e1; background: #fff; }
+.indicator-info-source b { color: #214f3d; font-size: 14px; font-weight: 800; line-height: 1.8; }
+.indicator-info-source small { color: #526f61; font-size: 12px; line-height: 1.7; }
+.indicator-info-external { font-size: 20px; }
+.indicator-info-note { padding: 12px 14px; color: #6d572a; font-size: 13px; line-height: 1.9; }
+
+/* Reading history tables and general reference/source text. */
+.history-table { font-size: 13px; }
+.history-table th, .history-table td { padding: 12px 10px; line-height: 1.8; }
+.source-card h3, .gap-card h3 { font-size: 15px; }
+.source-card p, .gap-card p, .source-link, .gap-card .gap-action, .gap-card .gap-warning { font-size: 13px; line-height: 1.9; }
+.source-field { font-size: 12px; line-height: 1.8; }
+.source-field b { font-size: 13px; }
+
+/* Fix the chart filter layout shown in the supplied screenshot. */
+.report-section-heading.report-heading-with-filter {
+  display: grid;
+  grid-template-columns: minmax(260px, .9fr) minmax(560px, 1.45fr);
+  align-items: center;
+  gap: 22px;
+}
+.report-heading-with-filter .chart-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #d4e5dc;
+  border-radius: 14px;
+  background: #edf5f0;
+}
+.report-heading-with-filter .chart-filters label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  color: #214f3d;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.report-heading-with-filter .chart-filters .control-select {
+  width: 100%;
+  min-width: 0;
+  height: 49px;
+  padding-inline: 12px;
+  border: 1px solid #c9ded3;
+  border-radius: 10px;
+  background: #fff;
+  color: #173f36;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+.report-chart {
+  display: grid;
+  place-items: center;
+  min-height: 210px;
+  padding: 18px;
+  background: #f7fbf8;
+}
+.report-chart > .report-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 145px;
+  padding: 25px;
+  border: 1px dashed #c9ddd2;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fbfdfb, #f0f7f2);
+  color: #355f4c;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.9;
+  text-align: center;
+}
+.report-chart-summary span { padding: 9px 12px; border: 1px solid #dceae2; background: #edf6f1; color: #355f4d; font-size: 13px; font-weight: 600; }
+.report-chart-summary b { color: #0e654b; font-weight: 800; }
+.report-section-heading h2 { color: #123f35; font-size: 27px; font-weight: 800; }
+.report-section-heading p { color: #506d60; font-size: 15px; font-weight: 500; line-height: 1.9; }
+.section-kicker { font-size: 14px; font-weight: 800; }
+
+@media (max-width: 1100px) {
+  .report-section-heading.report-heading-with-filter { grid-template-columns: 1fr; }
+  .report-heading-with-filter .chart-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .report-heading-with-filter .chart-filters { grid-template-columns: 1fr; }
+  .reference-dialog-tabs { gap: 6px; }
+  .reference-tab { min-height: 45px; padding-inline: 8px; font-size: 13px; }
+  .indicator-actions { grid-template-columns: 1fr; }
+  .indicator-actions button:last-child:nth-child(odd) { grid-column: auto; }
+  .app-dialog[open] { max-height: 90vh; padding: 17px 15px 15px; }
+  .app-dialog > .dialog-heading { padding-inline-start: 46px; }
+  .app-dialog > .dialog-heading h2 { font-size: 18px; }
+  .indicator-info-intro p, .indicator-info-section p { font-size: 14px; }
+  .reference-field-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .indicator-actions button, .reference-tab { transition: none; }
+}
+
+
+/* Expanded primary navigation for the lectures and legislation sections. */
+.site-header .primary-nav { gap: clamp(8px, 1.05vw, 15px); }
+.site-header .primary-nav .nav-link { font-size: 13px; font-weight: 700; }
+@media (max-width: 1180px) {
+  .site-header .header-cta { display: none; }
+  .site-header .primary-nav { gap: 9px; }
+  .site-header .primary-nav .nav-link { font-size: 12px; }
+}
+@media (max-width: 930px) and (min-width: 761px) {
+  .site-header .header-inner { gap: 10px; }
+  .site-header .brand-copy small { display: none; }
+  .site-header .primary-nav { gap: 7px; }
+  .site-header .primary-nav .nav-link { font-size: 11px; }
+}
+
+/* 1.2.5 — Unified reference-value dialog and full-height reference cards.
+   The previous auto grid rows shrank cards inside the flex dialog and clipped
+   their value, measurement conditions and scope fields. */
+.group-page #referenceDialog {
+  width: min(980px, calc(100vw - 32px));
+  max-width: min(980px, calc(100vw - 32px));
+  max-height: min(90vh, 920px);
+  padding: 24px 30px 22px;
+}
+.group-page #referenceDialog > .dialog-heading {
+  margin-bottom: 16px;
+  padding-bottom: 17px;
+}
+.group-page #referenceDialog > .dialog-heading h2 {
+  font-size: clamp(22px, 2.3vw, 28px);
+}
+.group-page #referenceDialog > .dialog-heading p {
+  font-size: 15px;
+}
+.group-page #referenceDialog .reference-dialog-tabs {
+  gap: 9px;
+  margin-bottom: 18px;
+  padding: 7px;
+}
+.group-page #referenceDialog .reference-tab {
+  min-height: 58px;
+  padding: 11px 16px;
+  font-size: 17px;
+}
+.group-page #referenceDialog .reference-dialog-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  align-content: start;
+  justify-items: stretch;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.group-page #referenceDialog .reference-dialog-content > .reference-record {
+  display: block;
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+  min-height: max-content;
+  height: auto;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.group-page #referenceDialog .reference-record-head {
+  min-height: 70px;
+  padding: 15px 19px;
+  box-sizing: border-box;
+}
+.group-page #referenceDialog .reference-record-head h3 {
+  font-size: 18px;
+}
+.group-page #referenceDialog .reference-record-head .reference-type {
+  font-size: 13px;
+}
+.group-page #referenceDialog .reference-value-panel,
+.group-page #referenceDialog .reference-source-panel {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 20px 22px;
+}
+.group-page #referenceDialog .reference-big-value {
+  margin-block: 4px 16px;
+  font-size: clamp(30px, 3.2vw, 42px);
+}
+.group-page #referenceDialog .reference-big-value small {
+  font-size: 16px;
+}
+.group-page #referenceDialog .reference-type {
+  font-size: 13px;
+  padding: 7px 11px;
+}
+.group-page #referenceDialog .reference-field-grid {
+  align-items: stretch;
+  grid-auto-rows: minmax(min-content, auto);
+  gap: 12px;
+}
+.group-page #referenceDialog .reference-field {
+  min-width: 0;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.95;
+}
+.group-page #referenceDialog .reference-field b {
+  font-size: 14px;
+}
+.group-page #referenceDialog .reference-note-box,
+.group-page #referenceDialog .reference-association-note {
+  font-size: 14px;
+  line-height: 1.95;
+}
+.group-page #referenceDialog .reference-source-title {
+  font-size: 18px;
+}
+.group-page #referenceDialog .reference-source-name {
+  font-size: 16px;
+}
+/* Respect the active value/source tab; only the selected panel is displayed. */
+.group-page #referenceDialog [hidden] {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  .group-page #referenceDialog {
+    width: calc(100vw - 18px);
+    max-width: calc(100vw - 18px);
+    max-height: 94vh;
+    padding: 19px 15px 16px;
+  }
+  .group-page #referenceDialog > .dialog-heading h2 { font-size: 20px; }
+  .group-page #referenceDialog > .dialog-heading p { font-size: 12px; }
+  .group-page #referenceDialog .reference-tab {
+    min-height: 48px;
+    padding: 9px 8px;
+    font-size: 13px;
+  }
+  .group-page #referenceDialog .reference-record-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 13px 14px;
+  }
+  .group-page #referenceDialog .reference-record-head h3 { font-size: 15px; }
+  .group-page #referenceDialog .reference-value-panel,
+  .group-page #referenceDialog .reference-source-panel { padding: 15px 14px; }
+  .group-page #referenceDialog .reference-field-grid { grid-template-columns: minmax(0, 1fr); }
+  .group-page #referenceDialog .reference-big-value { font-size: 30px; }
+}

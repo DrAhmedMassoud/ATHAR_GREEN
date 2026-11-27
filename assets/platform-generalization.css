@@ -1,0 +1,43 @@
+
+/* Platform-wide organization scope */
+.brand-copy small{letter-spacing:0}
+/* Lecture visual upgrade */
+.lecture-cover{isolation:isolate;}
+.lecture-cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.30;z-index:-2;filter:saturate(.9);}
+.lecture-cover-one:after,.lecture-cover-two:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,rgba(4,59,72,.95),rgba(10,115,82,.78) 64%,rgba(8,70,58,.48));pointer-events:none;}
+.lecture-cover-symbol{z-index:1;display:grid;place-items:center;width:72px;height:72px;border:1px solid rgba(255,255,255,.28);border-radius:20px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);}
+.lecture-cover-symbol svg{width:46px;height:46px;fill:none;stroke:#e6f6cf;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+.lecture-visual-tags{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;padding:6px 11px;border-radius:999px;color:#155b43;background:#e9f5ed;font-size:12px;font-weight:800;}
+/* Legal library hero illustration and category pictograms */
+.law-art{min-height:235px;}
+.law-hero-illustration{display:block;width:min(100%,300px);max-height:245px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.16));}
+.law-filter{display:inline-flex;align-items:center;gap:7px;}
+.law-filter-icon{width:17px;height:17px;flex:0 0 17px;}
+.law-filter span{line-height:1.4;}
+/* Reports are a workspace tab inside the readings map */
+.reports-tab-panel{margin-top:0;overflow:visible;}
+.reports-tab-panel .reports-main{border-radius:20px;overflow:hidden;}
+.reports-tab-panel .reports-hero-inner{min-height:205px;}
+.reports-tab-panel .reports-workspace{padding-block:24px 38px;}
+.reports-tab-panel .reports-toolbar{grid-template-columns:1.25fr 1fr 1fr 1fr;}
+@media(max-width:900px){.reports-tab-panel .reports-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:640px){.lecture-cover-photo{opacity:.23}.law-hero-illustration{max-height:180px}.reports-tab-panel .reports-toolbar{grid-template-columns:1fr}.reports-tab-panel .reports-hero-mark{display:none}.reports-tab-panel .reports-hero-inner{min-height:auto}.reports-tab-panel .reports-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media print{
+ body.readings-page.printing-reports .site-header,
+ body.readings-page.printing-reports .readings-hero,
+ body.readings-page.printing-reports .institution-toolbar,
+ body.readings-page.printing-reports .kpi-grid,
+ body.readings-page.printing-reports .workspace-tabs,
+ body.readings-page.printing-reports .tab-panel:not([data-panel="reports"]),
+ body.readings-page.printing-reports .site-footer,
+ body.readings-page.printing-reports .back-to-top{display:none!important}
+ body.readings-page.printing-reports #reportsPanel{display:block!important;}
+ body.readings-page.printing-reports .reports-hero{display:none!important;}
+ body.readings-page.printing-reports .reports-main{background:#fff!important;}
+ body.readings-page.printing-reports .reports-workspace{padding:0!important;}
+}
+
+@media(max-width:640px){
+ .readings-page .workspace-tabs{width:100%;max-width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;padding-bottom:7px}
+ .readings-page .workspace-tab{flex:0 0 auto}
+}

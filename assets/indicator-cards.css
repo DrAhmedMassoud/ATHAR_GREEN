@@ -1,0 +1,74 @@
+/* أثر أخضر – كروت المؤشرات الغنية (v1.5) */
+.ind-filterbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.ind-search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line,#dce9e4);border-radius:14px;padding:0 14px}
+.ind-search input{flex:1;border:0;outline:0;background:transparent;font:inherit;padding:11px 0;min-width:0}
+.ind-chips{display:flex;gap:8px;flex-wrap:wrap}
+.ind-chips button{border:1.5px solid #cfe0da;background:#fff;color:#073f38;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.ind-chips button.on{background:#e1f5ec;border-color:#13856d}
+.ind-card{background:#fff;border:1px solid var(--line,#dce9e4);border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;position:relative;box-shadow:0 8px 24px rgba(7,63,56,.06);border-inline-start:6px solid #cfdad6}
+.ind-card[hidden]{display:none}
+.ind-card.has-data{border-inline-start-color:#13856d}
+.ind-card.is-overdue{border-inline-start-color:#d9822b}
+.ind-flash{animation:indflash 2.4s ease}
+@keyframes indflash{0%,60%{box-shadow:0 0 0 4px #bfe9a6}100%{box-shadow:0 8px 24px rgba(7,63,56,.06)}}
+.ind-head{display:flex;align-items:center;gap:14px}
+.ind-titles{flex:1;min-width:0}
+.ind-titles h3{margin:0;font-size:24px;line-height:1.3;color:#073f38;font-weight:800;text-align:right}
+.ind-head .indicator-meaning{margin:2px 0 0;color:#3d514c;font-size:14.5px}
+.ind-head .indicator-unit{white-space:nowrap}
+.ind-snapshot{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:12px}
+.ind-cell{background:#f4f9f7;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.ind-cap{font-size:12.5px;color:#4a5f5a;font-weight:700}
+.ind-big{font-size:22px;color:#073f38;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.ind-big small{font-size:13px;font-weight:600;color:#3d514c}
+.ind-big.muted{font-size:16px;color:#5b6e69;font-weight:700}
+.ind-sub{font-size:12.5px;color:#4a5f5a}
+.ind-spark svg{width:100%;height:42px;display:block}
+.ind-spark polyline{stroke:#13856d;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.ind-spark circle{fill:#13856d}
+.ind-spark.empty{font-size:20px;color:#9fb1ab;padding-top:6px}
+.ind-card .indicator-plan-status{margin:0}
+.ind-details{border:1px solid var(--line,#dce9e4);border-radius:16px;background:#fff}
+.ind-details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:800;color:#073f38;font-size:14.5px}
+.ind-details summary::-webkit-details-marker{display:none}
+.ind-details summary i{transition:transform .2s;font-style:normal;color:#13856d}
+.ind-details[open] summary i{transform:rotate(180deg)}
+.ind-details-body{padding:4px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+.ind-details-body section h4{margin:0 0 4px;font-size:13px;color:#13856d;font-weight:800}
+.ind-details-body section p{margin:0;font-size:14px;line-height:1.9;color:#26403a}
+.ind-reflist{grid-column:1/-1}
+.ind-reflist ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ind-reflist li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#f4f9f7;border-radius:12px;padding:8px 12px;font-size:14px}
+.ind-reflist li b{color:#073f38;font-size:16px}
+.ind-reflist li small{color:#4a5f5a}
+.ind-reflist .ref-src{flex-basis:100%}
+.ref-tag{border-radius:8px;padding:2px 10px;font-size:12.5px;font-weight:800;background:#eaf0ee;color:#33463f}
+.ref-tag.legal{background:#e1f5ec;color:#0d6b4f}.ref-tag.guidance{background:#e3effa;color:#1f5a8c}.ref-tag.standard{background:#f1ebfa;color:#5a3f8f}
+.ind-more{margin-top:8px!important;color:#4a5f5a!important}
+@media(max-width:760px){.ind-snapshot,.ind-details-body{grid-template-columns:1fr}.ind-head{flex-wrap:wrap}.ind-titles h3{font-size:21px}}
+
+/* ===== أسماء المؤشرات ثلاثية الأبعاد ===== */
+.ind-context{margin:0;font-size:13.5px;line-height:1.9;color:#3d514c}
+.ind-context b{color:#13856d}
+.ind-card{perspective:900px}
+.ind-titles{perspective:700px}
+.ind-titles h3.sym{
+  display:inline-block;color:#22b38c;font-size:36px;font-weight:800;letter-spacing:1px;line-height:1.25;
+  text-shadow:1px 1px 0 #17906f,2px 2px 0 #12795d,3px 3px 0 #0d634d,4px 7px 8px rgba(4,34,30,.32);
+  transform:rotateX(10deg) rotateY(-7deg);transform-origin:right center;
+  transition:transform .35s ease,text-shadow .35s ease}
+.ind-card:hover .ind-titles h3.sym,.ind-card:focus-within .ind-titles h3.sym{
+  transform:rotateX(3deg) rotateY(-2deg) translateY(-2px);
+  text-shadow:1px 1px 0 #17906f,2px 2px 0 #12795d,3px 3px 0 #0d634d,6px 12px 14px rgba(4,34,30,.36)}
+.indicator-number{box-shadow:0 3px 0 #9fd8bf,0 6px 10px rgba(7,63,56,.18);border-radius:12px}
+@media(prefers-reduced-motion:reduce){.ind-titles h3.sym{transition:none;transform:none}}
+@media(max-width:760px){.ind-titles h3.sym{font-size:28px}.ind-titles h3.name{font-size:21px}}
+
+/* الأسماء الطويلة: عنوان نظيف بنقش خفيف بدل البروز العميق */
+.ind-titles h3.name{font-size:25px;line-height:1.55;color:#0b5c47;font-weight:800;text-shadow:0 1px 0 #fff,0 2px 3px rgba(7,63,56,.16);letter-spacing:0}
+.ind-fullname{margin:0;color:#3d514c;font-size:13.5px;font-weight:600;line-height:1.7}
+
+/* الرموز اللاتينية: نفس الشكل النظيف للأسماء العربية (بدون بروز) */
+.ind-titles h3.sym{font-size:34px;font-weight:800;letter-spacing:.5px;line-height:1.35;color:#0b5c47;text-shadow:0 1px 0 #fff,0 2px 3px rgba(7,63,56,.16);transform:none;display:block}
+.ind-card:hover .ind-titles h3.sym,.ind-card:focus-within .ind-titles h3.sym{transform:none;text-shadow:0 1px 0 #fff,0 2px 3px rgba(7,63,56,.16)}
+@media(max-width:760px){.ind-titles h3.sym{font-size:28px}}
