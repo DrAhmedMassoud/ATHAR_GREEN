@@ -99,3 +99,84 @@
   .cs-printing #csReport .rn{margin-top:14px;font-size:11.5px;color:#444}
   .cs-printing #csReport tr{break-inside:avoid}
 }
+
+/* 2026-11-27: Carbon page header CTA polish only. */
+.carbon-page .site-header .header-cta {
+  flex: 0 0 auto;
+  min-width: 166px;
+  min-height: 56px;
+  margin-inline: 10px;
+  padding: 13px 20px;
+  gap: 11px;
+  border-radius: 14px;
+  box-shadow: 0 9px 22px rgba(7, 63, 56, .16);
+  line-height: 1.5;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.carbon-page .site-header .header-cta span {
+  display: inline-grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(216, 244, 119, .16);
+  color: var(--lime);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.carbon-page .site-header .header-cta:hover {
+  transform: translateY(-2px);
+  background: var(--green);
+  box-shadow: 0 13px 26px rgba(7, 63, 56, .2);
+}
+
+.carbon-page .site-header .header-cta:focus-visible {
+  outline: 3px solid var(--green-2);
+  outline-offset: 3px;
+}
+
+/* The responsive header patch already moves the nav into a menu here;
+   explicitly keep this page's CTA visible beside it. */
+@media (max-width: 1320px) {
+  .carbon-page .site-header .header-cta {
+    display: inline-flex !important;
+    min-width: 150px;
+    min-height: 46px;
+    margin-inline: 5px;
+    padding: 10px 14px;
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .carbon-page .site-header .header-cta {
+    min-width: 126px;
+    min-height: 41px;
+    margin-inline: 3px;
+    padding: 8px 10px;
+    gap: 6px;
+    font-size: 10.5px;
+  }
+
+  .carbon-page .site-header .header-cta span {
+    flex-basis: 22px;
+    width: 22px;
+    height: 22px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .carbon-page .site-header .header-cta {
+    min-width: 112px;
+    min-height: 38px;
+    margin-inline: 2px;
+    padding: 7px 8px;
+    gap: 5px;
+    font-size: 9.5px;
+  }
+}
