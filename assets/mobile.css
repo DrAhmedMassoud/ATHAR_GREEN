@@ -1,0 +1,22 @@
+/* 1.24.0 — إصلاحات الموبايل (يُحمَّل بعد كل ملفات التنسيق) */
+.law-modal-head { flex-shrink: 0; }
+@media (max-width: 820px) {
+  html body .iso-guide.iso-guide { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  html body .ph-split.ph-split-sign { grid-template-columns: minmax(0, 1fr); height: auto; }
+  html body .std-grid.std-grid { grid-template-columns: minmax(0, 1fr); }
+  html body .std-card { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 700px) {
+  html body table.m-cards, html body table.m-cards tbody, html body table.m-cards tr, html body table.m-cards td, html body table.m-cards tbody th { display: block; width: auto; min-width: 0; white-space: normal; text-align: start; }
+  html body table.m-cards thead { display: none; }
+  html body table.m-cards tr { margin: 0 0 12px; border: 1px solid #dceae2; border-radius: 14px; overflow: hidden; background: #fff; }
+  html body table.m-cards td, html body table.m-cards tbody th { position: static; padding: 9px 14px; border: 0; border-bottom: 1px solid #edf2ee; overflow-wrap: anywhere; }
+  html body table.m-cards tbody th { background: #eef6f2; }
+  html body table.m-cards td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 800; color: #637a75; }
+  /* تظليل أقوى خلف نص مقدمة الرئيسية */
+  .story-panel--hero .hero-copy { text-shadow: 0 1px 3px #031f1b, 0 0 18px #031f1b; }
+}
+@media (max-width: 700px) {
+  html body table.m-cards tbody tr > * { width: 100% !important; }
+  html body table.m-cards tbody th[data-label]::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 800; color: #637a75; }
+}

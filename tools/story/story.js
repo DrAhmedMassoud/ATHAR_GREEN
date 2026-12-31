@@ -247,7 +247,7 @@ import { BASE, BASE_N, EGY, EGY_N, BORDER } from './land.js';
     tl.to(S, { lon: 40, lat: 22, dist: M ? 6.8 : 7.4, gx: g(0), gy: M ? 0.22 : 0.27, arcs: 0, markers: 0.5, nile: 1, spin: 1, spinMix: 1, duration: 0.06 }, 0.78);
     /* اللوحات: تدخل من حافة الشاشة وتخرج منها */
     const sgnOf = el => { const side = el.dataset.side, isStart = side === 'start'; return isStart === rtl ? 1 : -1; }; /* +1 = الحافة اليمنى */
-    const T = [[0, 0.10, 0.14], [0.14, 0, 0.31], [0.30, 0, 0.48], [0.47, 0, 0.65], [0.64, 0, 0.82], [0.81, 0, 2]];
+    const T = [[0, 0.10, 0.14], [0.14, 0, 0.31], [0.31, 0, 0.48], [0.48, 0, 0.65], [0.65, 0, 0.82], [0.82, 0, 2]];
     panels.forEach((el, i) => {
       const [t0, , t2] = T[i], s = sgnOf(el), dur = 0.04;
       const from = M ? { yPercent: 40, autoAlpha: 0 } : { xPercent: s * 70, autoAlpha: 0, rotateY: -s * 16 }, show = M ? { yPercent: 0, autoAlpha: 1 } : { xPercent: 0, autoAlpha: 1, rotateY: 0 };

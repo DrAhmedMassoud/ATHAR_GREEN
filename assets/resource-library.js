@@ -57,7 +57,10 @@
   document.querySelectorAll(".js-preview-pdf").forEach(btn => {
     btn.addEventListener("click", () => {
       const file = btn.dataset.file;
-      if (!file || !dialog || !frame) return;
+      if (!file) return;
+      /* متصفحات الموبايل لا تعرض PDF داخل الصفحة: يُفتح الملف مباشرة */
+      if (/\.pdf($|[?#])/i.test(file) && (navigator.pdfViewerEnabled === false || /Android|iPhone|iPad/i.test(navigator.userAgent))) { window.location.assign(file); return; }
+      if (!dialog || !frame) return;
       if (title) title.textContent = btn.dataset.title || "عرض المستند";
       frame.src = `${file}#toolbar=1&navpanes=0&view=FitH`;
       if (download) {
