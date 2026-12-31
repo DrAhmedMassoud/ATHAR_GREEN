@@ -1,0 +1,24 @@
+/* أثر أخضر — وضوح التنقل بالكيبورد
+   حلقة تركيز موحّدة تظهر فقط عند التنقل بلوحة المفاتيح (لا تظهر مع النقر بالفأرة)،
+   بحلقة خضراء داكنة وهالة بيضاء ليبقى التباين واضحًا على الخلفيات الفاتحة والداكنة. */
+:is(a, button, input, select, textarea, summary, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid #0b6b57 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px #fff !important;
+  border-radius: max(var(--focus-radius, 0px), 4px);
+}
+/* حقول الإدخال: نُبقي الحلقة داخل الحدود حتى لا تُقتطع في الحاويات الضيقة */
+:is(input, select, textarea):focus-visible {
+  outline-offset: 0 !important;
+  box-shadow: 0 0 0 4px #fff !important;
+}
+/* بطاقات المجموعات والمؤشرات القابلة للتركيز */
+.group-card:focus-visible, .ind-card:focus-within {
+  outline: 3px solid #0b6b57;
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  :is(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+    outline: 3px solid Highlight !important; box-shadow: none !important;
+  }
+}
