@@ -1,0 +1,72 @@
+/* أثر أخضر 1.15.0 — الهيدر في صفين: الشعار وزر اللغة في الصف الأول، وشريط التبويبات في الصف الثاني.
+   يُحمَّل آخر ملف CSS في كل صفحة. الموبايل (حتى 760px) يبقى بقائمة الهامبرغر كما هي. */
+@media (min-width: 761px) {
+  html { scroll-padding-top: 76px; }
+
+  html body .site-header.site-header .header-inner.header-inner {
+    position: static; display: grid; min-height: 0; gap: 0; column-gap: 14px;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand . cta lang" "nav nav nav nav";
+    align-items: center; padding-block: 10px 0;
+  }
+  html body .site-header.site-header .brand { grid-area: brand; }
+  html body .site-header.site-header .header-cta { grid-area: cta; margin: 0; }
+  html body .site-header.site-header #atharLang { grid-area: lang; margin: 0; }
+  html body .site-header.site-header .menu-toggle { display: none !important; }
+  html body .site-header.site-header .primary-nav.primary-nav {
+    grid-area: nav; position: static !important; inset: auto; width: 100%; max-width: none; margin: 10px 0 12px; padding: 5px;
+    display: flex !important; flex-direction: row !important; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 4px;
+    opacity: 1 !important; visibility: visible !important; transform: none !important;
+    border: 1px solid var(--line, #dce9e4); border-radius: 16px; background: #eef6f2; box-shadow: none;
+  }
+  html body .site-header.site-header .primary-nav .nav-link {
+    flex: 1 1 auto; display: flex; align-items: center; justify-content: center; margin: 0; padding: 8px 14px;
+    border: 0; border-radius: 11px; color: #3f5f57; font-size: 13px; font-weight: 700; line-height: 1.5; text-align: center;
+    transition: background .2s, color .2s, box-shadow .2s;
+  }
+  html body .site-header.site-header .primary-nav .nav-link::after { display: none !important; }
+  html body .site-header.site-header .primary-nav .nav-link:hover { background: #fff; color: var(--deep, #073f38); }
+  html body .site-header.site-header .primary-nav .nav-link.active { background: var(--deep, #073f38); color: #fff; box-shadow: 0 6px 14px rgba(7,63,56,.2); }
+  html body .site-header.site-header .brand-copy small { display: block; }
+}
+@media (min-width: 761px) and (max-width: 1120px) {
+  html body .site-header.site-header .primary-nav { gap: 2px; padding: 4px; }
+  html body .site-header.site-header .primary-nav .nav-link { padding: 8px 7px; font-size: 11.5px; }
+}
+
+/* 1.19.0 — الهيدر حالتان: في أعلى الصفحة صفّان كاملان، وعند التمرير صف واحد مضغوط يحتفظ بالشعار والتبويبات (assets/header-state.js يبدّل الصنف is-scrolled).
+   ارتفاع العنصر في تدفق الصفحة ثابت (128px) والمظهر المرسوم هو ::before فقط، فلا قفزات في المحتوى. */
+@media (min-width: 761px) {
+  html body .site-header.site-header { position: sticky; top: 0; min-height: 128px; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; box-shadow: none; pointer-events: none; }
+  html body .site-header.site-header::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 100%; background: rgba(255,255,255,.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid rgba(7,63,56,.08); pointer-events: auto; transition: height .32s cubic-bezier(.2,.8,.25,1), box-shadow .32s; }
+  html body .site-header.site-header.is-scrolled::before { height: 64px; box-shadow: 0 10px 30px rgba(6,60,50,.10); }
+  html body .site-header.site-header .header-inner.header-inner { position: relative; pointer-events: auto; }
+  html body .site-header.site-header.is-scrolled .header-inner.header-inner { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand nav lang"; height: 64px; padding-block: 0; column-gap: 18px; }
+  html body .site-header.site-header.is-scrolled .header-cta { display: none !important; }
+  html body .site-header.site-header.is-scrolled .brand-copy small { display: none; }
+  html body .site-header.site-header.is-scrolled .brand-mark { width: 38px; height: 38px; }
+  html body .site-header.site-header.is-scrolled .brand-mark svg { width: 28px; height: 28px; }
+  html body .site-header.site-header.is-scrolled .primary-nav.primary-nav { margin: 0; padding: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  html body .site-header.site-header.is-scrolled .primary-nav::-webkit-scrollbar { display: none; }
+  html body .site-header.site-header.is-scrolled .primary-nav .nav-link { padding: 7px 10px; font-size: 12.5px; white-space: nowrap; }
+  html body .site-header.site-header.is-scrolled #atharLang { transform: scale(.88); }
+  html body .site-header.site-header .brand-mark, html body .site-header.site-header .brand-copy small { transition: width .3s, height .3s, opacity .3s; }
+}
+@media (min-width: 761px) and (max-width: 1120px) {
+  html body .site-header.site-header.is-scrolled .brand-copy { display: none; }
+  html body .site-header.site-header.is-scrolled .primary-nav { gap: 1px; padding: 3px; }
+  html body .site-header.site-header.is-scrolled .primary-nav .nav-link { padding: 7px 6px; font-size: 11.5px; }
+  html body .site-header.site-header.is-scrolled .header-inner.header-inner { column-gap: 10px; }
+}
+
+/* 1.21.0 — حجز مكان زر اللغة قبل ظهوره، ورفرفة ورقة الشعار */
+@media (min-width: 761px) {
+  html body .site-header.site-header .header-inner.header-inner { grid-template-columns: auto minmax(0, 1fr) auto minmax(52px, auto); }
+  html body .site-header.site-header.is-scrolled .header-inner.header-inner { grid-template-columns: auto minmax(0, 1fr) minmax(52px, auto); }
+}
+.site-header .brand-mark svg { transform-origin: 18% 82%; animation: leaf-wave 2.4s ease-in-out infinite; }
+@keyframes leaf-wave { 0%, 100% { transform: rotate(0) skewX(0); } 25% { transform: rotate(-13deg) skewX(6deg); } 50% { transform: rotate(3deg) skewX(-4deg); } 75% { transform: rotate(10deg) skewX(3deg) scaleX(.92); } }
+@media (prefers-reduced-motion: reduce) { .site-header .brand-mark svg { animation: none; } }
+/* تعطيل تعديل المتصفح التلقائي لموضع التمرير: هو الذي كان يعيد تبديل حالة الهيدر بلا توقف */
+html, body { overflow-anchor: none; }
+html body .site-header.site-header .brand-mark, html body .site-header.site-header .brand-copy small { transition: none; }

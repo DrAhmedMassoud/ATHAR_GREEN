@@ -1,0 +1,56 @@
+/* نافذة بيانات القانون — تُحمَّل مع law-modal.js */
+/* الإطار كله زر واحد بعرض البطاقة (كان الزر ضيقًا داخل إطار أعرض منه فيترك فراغًا) */
+.law-meta-details { margin-top: 13px; border: 1px solid #cfe5d8; border-radius: 12px; background: #eaf4ee; overflow: hidden; transition: border-color .2s, box-shadow .25s; }
+.law-meta-details:hover { border-color: #9fd0b6; box-shadow: 0 8px 20px rgba(19,133,109,.12); }
+.law-meta-details > summary { display: flex; width: 100%; box-sizing: border-box; align-items: center; justify-content: flex-start; gap: 10px; min-height: 46px; padding: 10px 13px; border: 0; border-radius: 0; background: transparent; color: #125c43; font-size: 13px; font-weight: 800; list-style: none; cursor: pointer; transition: background .2s; }
+.law-meta-details > summary::-webkit-details-marker { display: none; }
+.law-meta-details > summary::before { content: "i"; flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #13856d; color: #fff; font-size: 12px; font-weight: 800; font-style: italic; }
+.law-meta-details > summary::after, .law-meta-details[open] > summary::after { content: "\2197"; flex: none; margin-inline-start: auto; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: #167452; color: #fff; font-size: 14px; line-height: 1; transition: transform .25s; }
+.law-meta-details > summary:hover { background: #dff0e6; }
+.law-meta-details > summary:hover::after { transform: translate(-2px, -2px); }
+.law-meta-details > summary:focus-visible { outline: 3px solid #22a886; outline-offset: -3px; }
+
+.law-modal { width: min(640px, calc(100% - 28px)); max-height: min(86vh, 760px); padding: 0; border: 0; border-radius: 22px; background: #fff; color: #153d37; overflow: hidden; box-shadow: 0 40px 90px rgba(4,34,30,.38); animation: lm-in .42s cubic-bezier(.2,.9,.25,1.12) both; }
+.law-modal[open] { display: flex; flex-direction: column; }
+.law-modal::backdrop { background: rgba(4,34,30,.55); backdrop-filter: blur(5px); animation: lm-fade .3s ease both; }
+.law-modal.is-closing { animation: lm-out .26s ease-in both; }
+.law-modal.is-closing::backdrop { animation: lm-fade .26s ease reverse both; }
+.law-modal-head { position: relative; padding: 24px 26px 20px; color: #fff; background: linear-gradient(120deg, #073f38, #13856d 75%, #3da66f); overflow: hidden; }
+.law-modal-head::after { content: ""; position: absolute; width: 230px; height: 230px; left: -70px; top: -120px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 0 0 28px rgba(255,255,255,.05); }
+.law-modal-head h2 { position: relative; z-index: 1; margin: 12px 0 4px; font-size: clamp(17px, 2.4vw, 21px); line-height: 1.7; font-weight: 800; }
+.law-modal-sub { position: relative; z-index: 1; margin: 0; color: #cdebdc; font-size: 12px; }
+.law-modal-tags { position: relative; z-index: 1; display: flex; gap: 8px; padding-inline-end: 44px; }
+.law-modal-kind, .law-modal-year { padding: 3px 10px; border-radius: 99px; background: rgba(255,255,255,.16); font-size: 11px; font-weight: 800; }
+.law-modal-year { background: #d8f477; color: #073f38; }
+.law-modal-close { position: absolute; z-index: 2; top: 14px; inset-inline-end: 14px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; transition: background .2s, transform .25s; }
+.law-modal-close:hover { background: rgba(255,255,255,.32); transform: rotate(90deg); }
+.law-modal-close:focus-visible { outline: 3px solid #d8f477; outline-offset: 2px; }
+.law-modal-body { padding: 20px 26px 24px; overflow: auto; }
+.law-modal-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; }
+.law-modal-timeline li { position: relative; padding: 12px 14px 12px 12px; border: 1px solid #dceae2; border-radius: 14px; background: #f6fbf8; }
+.law-modal-timeline .lm-dot { position: absolute; top: 14px; inset-inline-end: 12px; width: 9px; height: 9px; border-radius: 50%; background: #22a886; box-shadow: 0 0 0 4px rgba(34,168,134,.18); }
+.law-modal-timeline small { display: block; color: #637a75; font-size: 11px; font-weight: 700; }
+.law-modal-timeline strong { display: block; margin-top: 2px; color: #073f38; font-size: 15px; font-weight: 800; line-height: 1.6; }
+.law-modal-timeline em { display: block; margin-top: 4px; color: #637a75; font-size: 11px; font-style: normal; line-height: 1.8; }
+.law-modal-rows { margin: 0; }
+.law-modal-rows > div { display: grid; grid-template-columns: 138px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid #edf2ee; }
+.law-modal-rows dt { color: #637a75; font-size: 12px; font-weight: 800; }
+.law-modal-rows dd { margin: 0; color: #153d37; font-size: 13px; line-height: 1.9; }
+.law-modal-note { margin: 14px 0 0; padding: 12px 14px; border-inline-start: 4px solid #d8c04a; border-radius: 8px; background: #fbf8e6; color: #5a5320; font-size: 12px; line-height: 1.9; }
+.law-modal-note b { color: #3f3a10; }
+.law-modal-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.law-modal-links a { padding: 8px 13px; border-radius: 10px; background: #073f38; color: #fff; font-size: 12px; font-weight: 700; transition: background .2s, transform .2s; }
+.law-modal-links a:hover { background: #13856d; transform: translateY(-2px); }
+.law-modal-links a:focus-visible { outline: 3px solid #22a886; outline-offset: 2px; }
+/* دخول متتابع لعناصر النافذة عند الفتح فقط */
+.law-modal:not(.is-closing) .law-modal-timeline li, .law-modal:not(.is-closing) .law-modal-rows > div, .law-modal:not(.is-closing) .law-modal-note, .law-modal:not(.is-closing) .law-modal-links a { animation: lm-rise .5s cubic-bezier(.2,.8,.25,1) both; }
+.law-modal-timeline li:nth-child(2) { animation-delay: .08s !important; } .law-modal-timeline li:nth-child(3) { animation-delay: .16s !important; }
+.law-modal-rows > div:nth-child(1) { animation-delay: .2s !important; } .law-modal-rows > div:nth-child(2) { animation-delay: .25s !important; } .law-modal-rows > div:nth-child(3) { animation-delay: .3s !important; } .law-modal-rows > div:nth-child(n+4) { animation-delay: .35s !important; }
+.law-modal-note { animation-delay: .4s !important; } .law-modal-links a { animation-delay: .45s !important; }
+@keyframes lm-in { from { opacity: 0; transform: translateY(26px) scale(.93); } to { opacity: 1; transform: none; } }
+@keyframes lm-out { to { opacity: 0; transform: translateY(14px) scale(.96); } }
+@keyframes lm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lm-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 560px) { .law-modal-rows > div { grid-template-columns: 1fr; gap: 2px; } .law-modal-head { padding: 20px 18px 16px; } .law-modal-body { padding: 16px 18px 20px; } }
+@media (prefers-reduced-motion: reduce) { .law-modal, .law-modal::backdrop, .law-modal * { animation: none !important; transition: none !important; } }
+@media print { .law-modal { display: none !important; } }

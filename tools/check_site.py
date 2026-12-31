@@ -19,6 +19,30 @@ REQUIRED = (
     "lectures.html",
     "activities-aspects.html",
     "carbon-footprint.html",
+    "compliance-register.html",
+    "iso-assistant.html",
+    "about.html",
+    "favicon.svg",
+    "favicon.ico",
+    "apple-touch-icon.png",
+    "manifest.webmanifest",
+    "assets/favicon-wave.js",
+    "assets/about.css",
+    "objectives.html",
+    "corrective-actions.html",
+    "internal-audit.html",
+    "management-review.html",
+    "assets/iso/engine.js",
+    "assets/iso/logic.js",
+    "assets/iso/pages.js",
+    "assets/iso/hub.js",
+    "assets/iso/iso.css",
+    "assets/compliance-register.js",
+    "assets/law-modal.js",
+    "assets/header-two-rows.css",
+    "assets/story/story.js",
+    "assets/story/poster.webp",
+    "assets/story.css",
     "assets/environmental-matrix.js",
     "monitoring-tools.js",
     "readings.js",
@@ -121,8 +145,29 @@ def check_javascript() -> list[str]:
     return errors
 
 
+def check_laws_in_sync() -> list[str]:
+    """laws.html يجب أن يطابق data/laws-catalog.json (المصدر الوحيد لبطاقات التشريعات)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import build_laws  # noqa: E402
+    return build_laws.check()
+
+
+def check_nav_consistency() -> list[str]:
+    """كل صفحات الموقع الرئيسية لازم تعرض نفس تبويبات الهيدر (كان تبويب «الأنشطة» يختفي من التشريعات)."""
+    import re
+    sets: dict[str, list[str]] = {}
+    for page in sorted(ROOT.glob("*.html")):
+        m = re.search(r'<nav[^>]*id="primaryNav"[^>]*>(.*?)</nav>', page.read_text(encoding="utf-8"), re.S)
+        if m:
+            sets[page.name] = re.findall(r'href="([^"]+)"', m.group(1))
+    if not sets:
+        return []
+    ref_name, ref = next(iter(sets.items()))
+    return [f"Header tabs in {n} differ from {ref_name}: {sorted(set(ref) ^ set(v))}" for n, v in sets.items() if v != ref]
+
+
 def main() -> int:
-    errors = check_required_files() + check_html_references() + check_css_references()
+    errors = check_required_files() + check_html_references() + check_css_references() + check_laws_in_sync() + check_nav_consistency()
     js_errors = check_javascript()
     skipped = len(js_errors) == 1 and js_errors[0].startswith("Node.js was not found")
     if not skipped:

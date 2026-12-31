@@ -1,0 +1,16 @@
+/* معرض الجوانب البيئية في صفحة الأنشطة والجوانب */
+.asg-section{padding:46px 0 22px}
+.asg-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:8px}
+.asg-head-icon{width:56px;height:56px;flex:none}
+.asg-kicker{display:inline-block;font-size:12px;font-weight:800;color:#2f6a50;background:#e3efe8;border-radius:20px;padding:3px 12px;margin-bottom:6px}
+.asg-head h2{margin:0 0 6px;font-size:clamp(22px,3vw,30px)}
+.asg-head p{margin:0;max-width:820px;color:#4d6559;line-height:1.9}
+.asg-sub{margin:26px 0 12px;font-size:18px;color:#1f4d3b}
+.asg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.asg-card{margin:0;background:#fff;border:1px solid #e1ebe5;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(20,60,45,.06)}
+.asg-media{position:relative;aspect-ratio:3/2;background:#e9f0ec}
+.asg-media>img:first-child{width:100%;height:100%;object-fit:cover;display:block}
+.asg-icon{position:absolute;inset-inline-end:10px;bottom:-18px;width:48px;height:48px;padding:5px;border-radius:14px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.16)}
+.asg-card figcaption{padding:24px 14px 14px}
+.asg-card h3{margin:0 0 4px;font-size:16px;color:#1f4d3b}
+.asg-card p{margin:0;font-size:13px;line-height:1.8;color:#5b6f65}

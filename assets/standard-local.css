@@ -1,0 +1,6 @@
+/* بطاقة نص المواصفة (المحاضرات) */
+.lecture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .lecture-grid { grid-template-columns: 1fr; } }
+.lecture-cover-std { background: linear-gradient(120deg, #0b2f4f, #0e6a62 70%, #1b9a73); }
+.lecture-cover-std::after { background: linear-gradient(110deg, rgba(8,38,70,.92), rgba(11,106,96,.7) 64%, rgba(10,80,66,.45)); }
+.std-local-status { margin: 10px 0 0; color: #4a625c; font-size: 12px; line-height: 1.9; }

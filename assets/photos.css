@@ -26,3 +26,8 @@
 .ph-split img{position:relative;height:100%;max-height:360px}
 @media(max-width:820px){.ph-split{height:auto}.ph-split img{height:260px}}
 .law-hero .resource-hero-inner{grid-template-columns:minmax(0,1fr)}
+
+/* 1.15.0 — لافتة البصمة الكربونية: صورة 4:3 كاملة بجوار النص بدل قصّها في شريط عريض */
+.ph-split-sign{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.ph-split-sign img{object-position:50% 50%}
+@media(max-width:820px){.ph-split-sign img{height:auto;max-height:none;aspect-ratio:4/3}}

@@ -41,3 +41,8 @@
  .readings-page .workspace-tabs{width:100%;max-width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;padding-bottom:7px}
  .readings-page .workspace-tab{flex:0 0 auto}
 }
+
+/* 1.15.0 — كروت المحاضرات: عنوان LECTURE 01/02 كان مخفيًا خلف أيقونة الغلاف */
+.lecture-cover .lecture-cover-kicker{position:relative;z-index:2;display:inline-block;padding:3px 11px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font-size:11px;letter-spacing:1.6px;direction:ltr}
+.lecture-cover .lecture-cover-symbol{right:auto;left:30px;top:22px}
+html[dir="ltr"] .lecture-cover .lecture-cover-symbol{left:auto;right:30px}

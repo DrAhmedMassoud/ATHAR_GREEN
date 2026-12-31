@@ -35,19 +35,43 @@ const D={
 "أثرًا":"impacts","إيجابي":"Positive","سلبي":"Negative","الكل":"All","ابحث في الأنشطة والجوانب والآثار":"Search activities, aspects and impacts","أمثلة استرشادية عامة؛ تُعدَّل الأهداف وفق ظروف كل مؤسسة وسنة الأساس الخاصة بها.":"General illustrative examples; objectives should be adjusted to each institution and its baseline year.",
 "محتويات المحاضرة":"Lecture contents","← المحاضرات":"← Lectures","أثر أخضر · محاضرة البصمة الكربونية":"Athar Green · Carbon Footprint Lecture","البصمة الكربونية | محاضرة | أثر أخضر":"Carbon Footprint | Lecture | Athar Green","الأنشطة والجوانب البيئية | أثر أخضر":"Environmental Activities & Aspects | Athar Green","المحاضرات | أثر أخضر":"Lectures | Athar Green",
 "العربية":"العربية"};
-Object.assign(D,window.ATHAR_I18N_X||{},window.ATHAR_I18N_X2||{});
+Object.assign(D,window.ATHAR_I18N_X||{},window.ATHAR_I18N_X2||{},window.ATHAR_I18N_X3||{});
 const NAV={"الرئيسية":"Home","المجالات البيئية":"Areas","محاضرات":"Lectures","التشريعات البيئية":"Legislation","الأنشطة والجوانب البيئية":"Aspects","خريطة القراءات البيئية":"Readings","البصمة الكربونية":"Carbon"};
 const LAT=/^[\x00-\x7F\u2080-\u209F\u00B5\u00B3\u2082\s]+$/;
 const RU=[[/^(\d+) مؤشرًا( في المصفوفة)?$/,"$1 indicators"],[/^(\d+) مجموعات$/,"$1 groups"],[/^(\d+) مجموعة$/,"$1 groups"],[/^مجموعتان$/,"2 groups"],[/^المجموعة (\d+)$/,"Group $1"],[/^(\d+) قيدًا مرجعيًا( مدرجًا)?$/,"$1 reference limits"],[/^(\d+) صفحة$/,"$1 pages"],[/^(\d+) مستندًا$/,"$1 documents"]];
-function tr(k){if(D[k])return D[k];for(const [r,v] of RU)if(r.test(k))return k.replace(r,v);let m=k.match(/^(.+?) \((\d+)\)$/);if(m&&D[m[1]])return D[m[1]]+" ("+m[2]+")";m=k.match(/^المجموعة (\d+) · (.+)$/);if(m&&D[m[2]])return "Group "+m[1]+" · "+D[m[2]];m=k.match(/^(.+?) [–-] (.+)$/);if(m&&LAT.test(m[1])&&/[\u0600-\u06FF]/.test(m[2]))return m[1];return null}
-const AT=["placeholder","title","aria-label","alt"],orig=new WeakMap(),oa=new WeakMap();let lang=localStorage.getItem("athar_lang")==="en"?"en":"ar",busy=0;
+const AR=/[\u0600-\u06FF]/,MO={"يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "إبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December"};
+const TPL=[[/^([\d,]+) منها طُوبقت أو وُثّقت مصادرها$/,"$1 of them matched or have documented sources"],[/^([\d,]+) منها لها تعديلات أو ارتباطات$/,"$1 of them have amendments or links"],[/^بتاريخ (\d{4}-\d{2}-\d{2})$/,"as of $1"],[/^المصفوفة ([\d.]+)$/,"Matrix $1"],[/^([\d,]+) من ([\d,]+)$/,"$1 of $2"],[/^اعتماد مراجع دولية محددة النطاق \((\d+) قيدًا فعّالًا للمقارنة، و(\d+) للسياق فقط\) مع بقاء المراجع الدولية غير حكم امتثال مصري\.$/,"Adopted scope-limited international references ($1 entries active for comparison and $2 for context only); international references remain not an Egyptian compliance verdict."],[/^(هدف المؤسسة|خط أساس الموقع|حد من تصريح المؤسسة): (.+)$/,"$1: $2"],[/^آخر قراءة (.+?) مقابل (.+?) في مرجع أدخلته المؤسسة\. هذا مرجع داخلي وليس حدًا قانونيًا ولا حكم امتثال\.$/,"Latest reading $1 against $2 in a reference entered by the institution. This is an internal reference, not a legal limit or a compliance verdict."],[/^نطاق التقرير: (.+) – (.+) · تاريخ الإصدار (\d{4}-\d{2}-\d{2})$/,"Report scope: $1 – $2 · Issue date $3"],[/^تاريخ الإصدار (\d{4}-\d{2}-\d{2})$/,"Issue date $1"],[/^\+(\d+) قيود أخرى$/,"+$1 more limits"],
+[/^(\d+) قراءة$/,"$1 readings"],
+[/^(\d+) سجل$/,"$1 records"],
+[/^(\d+) ساعة$/,"$1 hours"],
+[/^(\d+) قيد مرجعي مرتبط وفق المصفوفة الحالية$/,"$1 linked reference limit(s) in the current matrix"],
+[/^(\d+) من (\d+) مؤشرًا بقراءات$/,"$1 of $2 indicators with readings"],
+[/^(\d+) (?:مؤشرًا|مؤشر) · (\d+) قراءة$/,"$1 indicators · $2 readings"],
+[/^سجل القراءات – (.+)$/,"Readings log – $1"],
+[/^سجل القراءات \((\d+)\)$/,"Readings log ($1)"],
+[/^معلومات عامة عن (.+)$/,"General information about $1"],
+[/^تسجيل قراءة: (.+)$/,"Log a reading: $1"],
+[/^القيمة المرجعية: (.+)$/,"Reference value: $1"],
+[/^§ القيمة المرجعية \((\d+)\)$/,"§ Reference value ($1)"],
+[/^فتح صفحة مجموعة (.+)$/,"Open the $1 group page"],
+[/^(.+) – صورة توضيحية للمجال البيئي$/,"$1 – illustrative image of the environmental area"],
+[/^استعراض (.+)، ومراجعة المؤشرات ووحداتها وسياق القياس والقيم المرجعية ومصادرها كما وردت في المصفوفة الفنية المعتمدة\.$/,"Browse $1 — review the indicators, their units, measurement context, and reference values and sources as listed in the approved technical matrix."],
+[/^(\d{1,2}) (يناير|فبراير|مارس|أبريل|إبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر) (\d{4})$/,"$1 $2 $3"]];
+function trpart(c){return MO[c]||(AR.test(c)?(tr(c)||c):c)}
+function tpl(k){for(const [r,t] of TPL){const m=k.match(r);if(m)return t.replace(/\$(\d)/g,(_,i)=>trpart(m[i]))}return null}
+const SP={"؛ ":"; "};function seg(k){if(!/ · | – | — |؛ | \| /.test(k))return null;const ps=k.split(/( · | – | — |؛ | \| )/);let hit=0,miss=0;const o=ps.map((p,i)=>{if(i%2)return SP[p]||p;const q=p.trim();if(!q||!AR.test(q))return p;const v=tr(q);if(v){hit++;return p.replace(q,v)}miss++;return p});return hit&&!miss?o.join(""):null}
+function tr(k){if(D[k])return D[k];const t0=tpl(k);if(t0)return t0;for(const [r,v] of RU)if(r.test(k))return k.replace(r,v);let m=k.match(/^(.+?) \((\d+)\)$/);if(m&&D[m[1]])return D[m[1]]+" ("+m[2]+")";m=k.match(/^المجموعة (\d+) · (.+)$/);if(m&&D[m[2]])return "Group "+m[1]+" · "+D[m[2]];m=k.match(/^(.+?) [–-] (.+)$/);if(m&&LAT.test(m[1])&&/[\u0600-\u06FF]/.test(m[2]))return m[1];return seg(k)}
+const AT=["placeholder","title","aria-label","alt"],orig=new WeakMap(),oa=new WeakMap();try{const q=new URLSearchParams(location.search).get("lang");if(q==="ar"||q==="en")localStorage.setItem("athar_lang",q)}catch(e){}
+let lang=localStorage.getItem("athar_lang")==="en"?"en":"ar",busy=0;
 const skip=n=>/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode&&n.parentNode.nodeName)||(n.parentNode&&n.parentNode.closest&&n.parentNode.closest("[data-noi18n]"));
 function tx(n){if(skip(n))return;let o=orig.get(n);if(o===undefined){o=n.nodeValue;orig.set(n,o)}
 const k=o.trim(),v=lang==="en"&&k&&((n.parentNode.closest&&n.parentNode.closest(".primary-nav")&&NAV[k])||tr(k));const w=v?o.replace(k,v):o;if(n.nodeValue!==w)n.nodeValue=w}
-function el(e){if(e.closest&&e.closest("[data-noi18n]"))return;AT.forEach(a=>{if(!e.hasAttribute||!e.hasAttribute(a))return;let m=oa.get(e);if(!m)oa.set(e,m={});if(m[a]===undefined)m[a]=e.getAttribute(a);const v=lang==="en"&&tr(m[a].trim());e.setAttribute(a,v||m[a])})}
+function el(e){if(e.closest&&e.closest("[data-noi18n]"))return;AT.forEach(a=>{if(!e.hasAttribute||!e.hasAttribute(a))return;let m=oa.get(e);if(!m)oa.set(e,m={});if(m[a]===undefined)m[a]=e.getAttribute(a);const v=lang==="en"&&tr(m[a].trim());const nv=v||m[a];if(e.getAttribute(a)!==nv)e.setAttribute(a,nv)})}
 function walk(r){const t=document.createTreeWalker(r,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n=t.currentNode;while(n){n.nodeType===3?tx(n):el(n);n=t.nextNode()}}
 let ot=document.title0;function apply(){busy=1;const h=document.documentElement;h.lang=lang;h.dir=lang==="en"?"ltr":"rtl";
-if(ot===undefined)ot=document.title;document.title=(lang==="en"&&D[ot])||ot;walk(document.body);
+if(ot===undefined)ot=document.title;document.title=(lang==="en"&&tr(ot))||ot;walk(document.body);
+document.querySelectorAll("[data-href-en]").forEach(a=>{if(!a.dataset.hrefAr)a.dataset.hrefAr=a.getAttribute("href");const nh=lang==="en"?a.dataset.hrefEn:a.dataset.hrefAr;if(a.getAttribute("href")!==nh)a.setAttribute("href",nh)});
+const alt=lang==="en"&&document.querySelector('link[rel="alternate"][hreflang="en"]');if(alt&&alt.getAttribute("href")&&!/[?&]stay=1/.test(location.search))location.replace(alt.getAttribute("href"));
 const b=document.getElementById("atharLang");if(b)b.textContent=lang==="en"?"العربية":"EN";busy=0;
 window.dispatchEvent(new Event("athar-lang"))}
 function mk(){const css=document.createElement("style");css.textContent="#atharLang{font:inherit;font-weight:700;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit;border-radius:99px;padding:6px 14px;margin-inline:8px}.site-header #atharLang{color:var(--green-900,#0e5a43);background:#fff;border-color:#cfdcd3}.top #atharLang{color:#fff}html,body{overflow-x:clip;max-width:100%}@media(max-width:1500px){.header-cta{display:none!important}}.header-inner{gap:10px}html[dir=ltr] .primary-nav .nav-link{white-space:nowrap}@media(max-width:700px){#atharLang{padding:4px 10px;margin-inline:2px}.brand-copy small{display:none}}";document.head.appendChild(css);
@@ -55,6 +79,6 @@ const host=document.querySelector(".header-inner")||document.querySelector(".top
 const b=document.createElement("button");b.id="atharLang";b.type="button";b.setAttribute("data-noi18n","");b.setAttribute("aria-label","Language / اللغة");
 b.onclick=()=>{lang=lang==="en"?"ar":"en";localStorage.setItem("athar_lang",lang);apply()};
 const nv=host.querySelector(".primary-nav");nv?nv.after(b):host.appendChild(b)}
-function init(){mk();apply();let tm;new MutationObserver(()=>{if(busy||lang!=="en")return;clearTimeout(tm);tm=setTimeout(()=>{busy=1;walk(document.body);busy=0},60)}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+function init(){mk();apply();let tm;new MutationObserver(()=>{if(busy||lang!=="en")return;clearTimeout(tm);tm=setTimeout(()=>{busy=1;walk(document.body);busy=0},60)}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","title","aria-label","alt"]})}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init();
 })();

@@ -1,0 +1,59 @@
+/* سجل الالتزامات القانونية */
+.cr-wrap { padding-block: 34px 70px; }
+.cr-toolbar { display: grid; grid-template-columns: minmax(220px,1.6fr) repeat(3, minmax(150px,1fr)); gap: 10px; align-items: center; margin-bottom: 14px; }
+.cr-toolbar input[type="search"], .cr-toolbar select { width: 100%; min-height: 44px; padding: 0 14px; border: 1px solid #cfe0d6; border-radius: 12px; background: #fff; color: #153d37; font-size: 13px; }
+.cr-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.cr-actions .action-button, .cr-form footer .action-button { min-height: 42px; padding: 0 16px; border: 0; border-radius: 11px; background: #073f38; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; transition: background .2s, transform .2s; }
+.cr-actions .action-button:hover, .cr-form footer .action-button:hover { background: #13856d; transform: translateY(-1px); }
+.cr-actions .action-light, .cr-form footer .action-light { border: 1px solid #cfe0d6; background: #fff; color: #073f38; }
+.cr-actions .action-light:hover, .cr-form footer .action-light:hover { background: #eef6f2; }
+.cr-status { min-height: 24px; margin: 6px 0 12px; color: #126b53; font-size: 13px; font-weight: 700; }
+.cr-status.bad { color: #b4443a; }
+.cr-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 10px; margin-bottom: 18px; }
+.cr-stat { padding: 14px 16px; border: 1px solid #dceae2; border-radius: 14px; background: #fff; }
+.cr-stat strong { display: block; color: #073f38; font-size: 28px; line-height: 1.2; font-weight: 800; }
+.cr-stat span { color: #637a75; font-size: 12px; font-weight: 700; }
+.cr-stat.bad { border-color: #e7b9b3; background: #fdf1ef; } .cr-stat.bad strong { color: #b4443a; }
+.cr-stat.warn { border-color: #e6d58f; background: #fbf8e6; } .cr-stat.warn strong { color: #8a6d0b; }
+.cr-list { display: grid; gap: 14px; }
+.cr-card { padding: 18px 20px; border: 1px solid #dceae2; border-inline-start: 5px solid #22a886; border-radius: 16px; background: #fff; box-shadow: 0 7px 20px rgba(26,77,57,.045); }
+.cr-card.g-voluntary { border-inline-start-color: #6f8fd0; }
+.cr-card h3 { margin: 10px 0 8px; color: #073f38; font-size: 17px; line-height: 1.7; font-weight: 800; }
+.cr-card-top { display: flex; flex-wrap: wrap; gap: 6px; }
+.cr-badge { padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; background: #eef3f0; color: #3d5a53; }
+.cr-badge.b-kind { background: #e8f7f0; color: #126b53; } .cr-badge.b-group { background: #073f38; color: #fff; }
+.cr-badge.b-ok, .cr-badge.b-eval-meets { background: #e3f3ea; color: #126b53; }
+.cr-badge.b-warn, .cr-badge.b-eval-partial { background: #fbf1c9; color: #7a5d05; }
+.cr-badge.b-bad, .cr-badge.b-eval-not-meets { background: #f9dcd8; color: #9c3329; }
+.cr-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 8px 22px; margin: 0; }
+.cr-meta dt { color: #637a75; font-size: 11px; font-weight: 800; }
+.cr-meta dd { margin: 0; color: #153d37; font-size: 13px; line-height: 1.85; overflow-wrap: anywhere; }
+.cr-card-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #edf2ee; }
+.cr-link { padding: 4px 0; border: 0; background: none; color: #126b53; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.cr-link.strong { color: #073f38; font-weight: 800; border-bottom: 2px solid #22a886; }
+.cr-link.danger { color: #b4443a; margin-inline-start: auto; }
+.cr-link:focus-visible { outline: 3px solid #22a886; outline-offset: 2px; border-radius: 4px; }
+.cr-empty { padding: 28px; border: 1px dashed #b7d9c5; border-radius: 16px; background: #f6fbf8; color: #3d5a53; text-align: center; font-size: 14px; }
+.cr-note { margin-top: 22px; padding: 12px 16px; border-radius: 12px; background: #fbf8e6; color: #5a5320; font-size: 12px; line-height: 1.95; }
+.cr-dialog { width: min(760px, calc(100% - 24px)); max-height: 90vh; padding: 0; border: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 90px rgba(4,34,30,.38); }
+.cr-dialog[open] { display: flex; flex-direction: column; animation: cr-in .32s cubic-bezier(.2,.9,.25,1.1) both; }
+.cr-dialog::backdrop { background: rgba(4,34,30,.55); backdrop-filter: blur(4px); }
+.cr-form { display: flex; flex-direction: column; min-height: 0; max-height: 90vh; }
+.cr-form header { padding: 20px 24px 14px; color: #fff; background: linear-gradient(120deg,#073f38,#13856d); }
+.cr-form header h2 { margin: 0; font-size: 19px; font-weight: 800; } .cr-form header p { margin: 4px 0 0; color: #cdebdc; font-size: 12px; }
+.cr-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; padding: 18px 24px; overflow: auto; }
+.cr-form-small .cr-field { margin: 0 24px 12px; } .cr-form-small .cr-field:first-of-type { margin-top: 16px; }
+.cr-field { display: flex; flex-direction: column; gap: 4px; } .cr-field.wide { grid-column: 1 / -1; }
+.cr-field > span { color: #3d5a53; font-size: 12px; font-weight: 800; } .cr-field small { color: #7a8e87; font-size: 11px; }
+.cr-field input, .cr-field select, .cr-field textarea { width: 100%; padding: 9px 12px; border: 1px solid #cfe0d6; border-radius: 10px; background: #fff; color: #153d37; font: inherit; font-size: 13px; }
+.cr-field textarea { resize: vertical; }
+.cr-errors { margin: 0 24px; color: #b4443a; font-size: 12px; font-weight: 700; } .cr-errors p { margin: 8px 0 0; }
+.cr-form footer { display: flex; gap: 8px; padding: 14px 24px; border-top: 1px solid #edf2ee; background: #f8fbf9; }
+@keyframes cr-in { from { opacity: 0; transform: translateY(22px) scale(.95); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) { .cr-toolbar { grid-template-columns: 1fr 1fr; } .cr-toolbar input[type="search"] { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .cr-form-grid { grid-template-columns: 1fr; } .cr-toolbar { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .cr-dialog[open] { animation: none; } }
+@media print {
+  .site-header, .site-footer, .back-to-top, .cr-toolbar, .cr-card-actions, .cr-hero, .cr-status, .cr-dialog { display: none !important; }
+  .cr-card { break-inside: avoid; box-shadow: none; } .cr-wrap { padding: 0; }
+}

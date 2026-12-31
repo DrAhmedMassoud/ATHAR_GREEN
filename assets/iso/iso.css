@@ -1,0 +1,92 @@
+/* مساعد ISO 14001 — تُضاف فوق compliance-register.css (بطاقات cr-*) */
+.iso-section { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #edf2ee; color: #073f38; font-size: 14px; font-weight: 800; }
+.iso-list { display: grid; gap: 10px; }
+.iso-list-row { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 12px 40px 12px 12px; border: 1px solid #dceae2; border-radius: 12px; background: #f8fbf9; }
+.iso-list-row .cr-field.wide { grid-column: 1 / -1; }
+.iso-list-row input[type="checkbox"], .cr-field input[type="checkbox"] { width: 20px; height: 20px; accent-color: #13856d; }
+.iso-row-remove { position: absolute; top: 8px; inset-inline-end: 8px; width: 26px; height: 26px; border: 0; border-radius: 8px; background: #f9dcd8; color: #9c3329; font-size: 18px; line-height: 1; cursor: pointer; }
+.iso-progress { position: relative; height: 10px; margin: 2px 0 12px; border-radius: 99px; background: #e5efe9; overflow: visible; }
+.iso-progress i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #22a886, #9bd95a); transition: width .5s; }
+.iso-progress b { position: absolute; top: -20px; inset-inline-end: 0; color: #126b53; font-size: 11px; font-weight: 800; }
+.iso-actions { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.iso-actions li.done { color: #6b8279; text-decoration: line-through; }
+.iso-findings { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cfe0d6; }
+.iso-findings h4 { margin: 0 0 8px; color: #073f38; font-size: 13px; }
+.iso-finding { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #f0f4f1; }
+.iso-finding p { flex: 1 1 100%; margin: 0; color: #3d5a53; font-size: 13px; line-height: 1.9; }
+.iso-prompts { padding: 10px 14px; border: 1px dashed #b7d9c5; border-radius: 12px; background: #f6fbf8; }
+.iso-prompts summary { cursor: pointer; color: #126b53; font-size: 13px; font-weight: 800; }
+.iso-prompts ul { margin: 10px 0 0; padding-inline-start: 18px; color: #3d5a53; font-size: 12.5px; line-height: 2; }
+.iso-autofill { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #eef6f2; }
+.iso-autofill small { color: #637a75; font-size: 12px; }
+.iso-alert-list { display: grid; gap: 8px; padding: 14px 24px; overflow: auto; max-height: 55vh; }
+.iso-alert-row { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid #dceae2; border-radius: 12px; background: #fff; text-align: start; font: inherit; cursor: pointer; transition: border-color .2s, background .2s; }
+.iso-alert-row:hover { border-color: #22a886; background: #f3faf6; }
+.iso-alert-row strong { color: #073f38; font-size: 14px; } .iso-alert-row small { color: #637a75; font-size: 12px; } .iso-alert-row span { color: #3d5a53; font-size: 12.5px; line-height: 1.8; }
+/* الصفحة الرئيسية للمساعد */
+.iso-next { margin-bottom: 22px; padding: 20px 24px; border: 1px solid #cfe5d8; border-radius: 18px; background: linear-gradient(135deg, #f4fbf7, #fff); }
+.iso-next h2 { margin: 0 0 10px; color: #073f38; font-size: 18px; font-weight: 800; }
+.iso-next ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.iso-next li a { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid #f0e3b8; color: #5a4a10; font-size: 13.5px; font-weight: 700; }
+.iso-next li a::before { content: "!"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #d8c04a; color: #fff; font-size: 12px; font-weight: 800; }
+.iso-next li a:hover { border-color: #d8c04a; }
+.iso-ok { color: #126b53; font-weight: 700; }
+.iso-pdca { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.iso-phase { display: grid; gap: 12px; align-content: start; padding: 16px; border-radius: 20px; background: #eef6f2; }
+.iso-phase-head { display: flex; align-items: center; gap: 10px; color: #073f38; font-weight: 800; }
+.iso-phase-head b { display: grid; place-items: center; min-width: 40px; height: 40px; padding-inline: 8px; border-radius: 12px; background: #073f38; color: #d8f477; font-size: 15px; }
+.iso-tool { display: grid; gap: 4px; padding: 16px 18px; border: 1px solid #dceae2; border-radius: 16px; background: #fff; box-shadow: 0 6px 18px rgba(26,77,57,.05); transition: transform .25s, box-shadow .25s, border-color .25s; }
+.iso-tool:hover { transform: translateY(-3px); border-color: #22a886; box-shadow: 0 14px 30px rgba(26,77,57,.12); }
+.iso-clause { justify-self: start; padding: 2px 9px; border-radius: 99px; background: #e8f7f0; color: #126b53; font-size: 11px; font-weight: 800; direction: ltr; }
+.iso-tool strong { color: #073f38; font-size: 16px; font-weight: 800; } .iso-tool small { color: #637a75; font-size: 12.5px; line-height: 1.8; } .iso-tool em { margin-top: 4px; color: #13856d; font-size: 12px; font-style: normal; font-weight: 800; }
+.iso-backup { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.iso-backup .cr-note { flex: 1 1 100%; }
+@media (max-width: 1100px) { .iso-pdca { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .iso-pdca { grid-template-columns: 1fr; } .iso-guide { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .iso-list-row { grid-template-columns: 1fr; } }
+@media print { body.iso-one .cr-card:not(.iso-print-me), body.iso-one .cr-stats, body.iso-one .cr-note { display: none !important; } .iso-card { box-shadow: none; } }
+
+.iso-backup .action-button { min-height: 42px; padding: 0 16px; border: 0; border-radius: 11px; background: #073f38; color: #fff; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: background .2s, transform .2s; }
+.iso-backup .action-button:hover { background: #13856d; transform: translateY(-1px); }
+.iso-backup .action-light { border: 1px solid #cfe0d6; background: #fff; color: #073f38; }
+.iso-backup .action-light:hover { background: #eef6f2; }
+.iso-backup .cr-status { margin: 0; }
+
+.iso-phase { padding: 0 0 14px; overflow: hidden; background: #eef6f2; }
+.iso-phase > .iso-tool { margin-inline: 12px; }
+.iso-phase-cover { position: relative; height: 128px; margin-bottom: 2px; overflow: hidden; }
+.iso-phase-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.iso-phase:hover .iso-phase-cover img { transform: scale(1.06); }
+.iso-phase-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(4,40,34,.88), rgba(4,40,34,.25) 70%); }
+.iso-phase-label { position: absolute; inset-inline: 14px; bottom: 10px; display: flex; align-items: center; gap: 10px; color: #fff; }
+.iso-phase-label b { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #d8f477; color: #073f38; font-size: 17px; font-weight: 800; }
+.iso-phase-label span { font-size: 18px; font-weight: 800; } .iso-phase-label small { margin-inline-start: auto; color: #cdebdc; font-size: 11.5px; font-weight: 700; }
+.iso-guide { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 26px; align-items: center; margin-top: 26px; padding: 22px; border: 1px solid #dceae2; border-radius: 24px; background: #fff; box-shadow: 0 10px 28px rgba(26,77,57,.06); }
+.iso-guide > img { width: 100%; height: auto; border-radius: 16px; display: block; }
+.iso-guide-text h2 { margin: 0 0 8px; color: #073f38; font-size: 22px; font-weight: 800; } .iso-guide-text p { margin: 0 0 12px; color: #3d5a53; font-size: 14px; line-height: 2; }
+.iso-guide-text ul { margin: 0 0 10px; padding: 0; list-style: none; display: grid; gap: 8px; } .iso-guide-text li { padding: 10px 14px; border-radius: 12px; background: #f3f8f5; color: #3d5a53; font-size: 13.5px; line-height: 1.9; } .iso-guide-text li b { color: #073f38; }
+.iso-guide-text small { color: #7a8e87; font-size: 11.5px; }
+
+/* 1.21.0 — أغلفة المراحل كاملة بلا قص، والاسم تحت الصورة */
+.iso-phase-cover { height: auto; }
+.iso-phase-cover img { position: static; display: block; height: auto; aspect-ratio: 900 / 520; }
+.iso-phase-label { position: static; padding: 12px 14px 0; color: #073f38; }
+.iso-phase-label small { color: #3f5f57; }
+/* 1.21.0 — صور صفحات الأدوات */
+.iso-visuals { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-block: 24px; }
+.iso-visuals figure { margin: 0; border-radius: 18px; overflow: hidden; background: #eef6f2; }
+.iso-visuals img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.iso-visuals button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.iso-visuals button img { object-fit: contain; }
+.iso-visuals figcaption { padding: 10px 14px; font-size: 12.5px; color: #3f5f57; line-height: 1.7; }
+.iso-zoom { width: min(1300px, 96vw); max-height: 94vh; padding: 0; border: 0; border-radius: 16px; }
+.iso-zoom::backdrop { background: rgba(4,30,26,.82); }
+.iso-zoom img { display: block; width: 100%; height: auto; }
+.iso-zoom button { position: sticky; top: 8px; margin: 8px; float: left; padding: 6px 14px; border: 0; border-radius: 10px; background: #073f38; color: #fff; cursor: pointer; }
+.iso-visuals > figure:only-child { width: 100%; max-width: 760px; justify-self: center; }
+.iso-visuals img[src*="tool-child"] { object-fit: contain; }
+
+/* 1.22.0 — التحسين المستمر */
+.ci-box { margin-block: 20px; padding: 18px 20px; border-radius: 18px; background: #eef6f2; }
+.ci-box h2 { margin: 0 0 4px; font-size: 17px; color: #073f38; }
+.ci-box li { margin-block: 8px; } .ci-box strong { display: block; white-space: pre-line; overflow-wrap: anywhere; } .ci-box small { color: #3f5f57; }
