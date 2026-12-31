@@ -126,6 +126,74 @@
     };
   }
 
+  // ===== مرجع المؤسسة: هدف / خط أساس / حد من تصريح المؤسسة (يدخله المستخدم، وليس حدًا قانونيًا) =====
+  const INST_KINDS = ['target', 'baseline', 'limit'];
+  const numOrNull = v => (v === null || v === undefined || v === '' ? null : toNumber(v));
+
+  // يحوّل مدخلات المرجع إلى حدود min/max موحدة؛ يعيد null إذا كانت المدخلات ناقصة
+  function institutionRefBounds(ref) {
+    if (!ref || !INST_KINDS.includes(ref.kind)) return null;
+    if (ref.kind === 'target') {
+      const t = numOrNull(ref.targetValue);
+      if (t === null) return null;
+      return ref.direction === 'higher' ? { min: t, max: null } : { min: null, max: t };
+    }
+    if (ref.kind === 'baseline') {
+      const b = numOrNull(ref.baselineValue), tol = numOrNull(ref.tolerance);
+      if (b === null || tol === null || tol < 0) return null;
+      return { min: b - tol, max: b + tol };
+    }
+    const min = numOrNull(ref.minimum), max = numOrNull(ref.maximum);
+    if (min === null && max === null) return null;
+    if (min !== null && max !== null && min > max) return null;
+    return { min, max };
+  }
+
+  // يقارن آخر قراءة صالحة بمرجع المؤسسة. لا مقارنة عند اختلاف الوحدة أو أساس القياس (كالمراجع المنشورة)
+  function evaluateInstitutionRef(institution, indicatorId, readings) {
+    const ref = institution?.institutionRefs?.[String(indicatorId)];
+    const bounds = institutionRefBounds(ref);
+    if (!ref || !bounds) return null;
+    const rows = (readings || [])
+      .filter(r => r.institutionId === institution.id && !r.archivedAt && Number(r.indicatorId) === Number(indicatorId))
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const base = { ref, bounds, kind: ref.kind };
+    if (!rows.length) return { ...base, status: 'no-reading' };
+    const last = rows[0];
+    const value = toNumber(last.value);
+    if (value === null) return { ...base, status: 'not-numeric', reading: last };
+    if (normalizeComparisonText(last.unit) !== normalizeComparisonText(ref.unit)) return { ...base, status: 'unit-mismatch', reading: last };
+    if (ref.basis && normalizeComparisonText(last.measurementBasis) !== normalizeComparisonText(ref.basis)) return { ...base, status: 'basis-mismatch', reading: last };
+    if (bounds.max !== null && value > bounds.max) return { ...base, status: 'above', reading: last, value };
+    if (bounds.min !== null && value < bounds.min) return { ...base, status: 'below', reading: last, value };
+    return { ...base, status: 'within', reading: last, value };
+  }
+
+  function institutionRefAlert(institution, entry, readings) {
+    const result = evaluateInstitutionRef(institution, entry.indicatorId, readings);
+    if (!result || (result.status !== 'above' && result.status !== 'below')) return null;
+    const { ref, reading, bounds, status } = result;
+    const limitText = status === 'above' ? bounds.max : bounds.min;
+    const words = {
+      target: status === 'above' ? 'لم تبلغ هدف المؤسسة (الهدف أقل)' : 'لم تبلغ هدف المؤسسة (الهدف أعلى)',
+      baseline: status === 'above' ? 'أعلى من نطاق خط الأساس' : 'أقل من نطاق خط الأساس',
+      limit: status === 'above' ? 'أعلى من حد المؤسسة' : 'أقل من حد المؤسسة'
+    };
+    return {
+      id: `inst-ref-${entry.groupId}-${entry.indicatorId}`,
+      kind: 'institution-reference',
+      level: 'institution',
+      groupId: Number(entry.groupId),
+      group: entry.group || '',
+      indicatorId: Number(entry.indicatorId),
+      indicator: entry.indicator || '',
+      date: reading.date || '',
+      title: words[ref.kind],
+      description: `آخر قراءة ${reading.value} ${reading.unit || ref.unit || ''} مقابل ${limitText} ${ref.unit || ''} في مرجع أدخلته المؤسسة. هذا مرجع داخلي وليس حدًا قانونيًا ولا حكم امتثال.`,
+      source: ref.source || ''
+    };
+  }
+
   function buildAlerts(institution, readings, groupFilter = null) {
     if (!institution) return [];
     const today = todayISO();
@@ -166,7 +234,14 @@
       if (alert) alerts.push(alert);
     }
 
-    const sortOrder = {overdue:0, legal:1, guidance:2, review:3, today:4, upcoming:5, done:6};
+    const instRefs = institution.institutionRefs && typeof institution.institutionRefs === 'object' ? Object.values(institution.institutionRefs) : [];
+    for (const entry of instRefs) {
+      if (!entry?.indicatorId || (groupFilter && Number(entry.groupId) !== Number(groupFilter))) continue;
+      const alert = institutionRefAlert(institution, entry, readings);
+      if (alert) alerts.push(alert);
+    }
+
+    const sortOrder = {overdue:0, legal:1, guidance:2, review:3, institution:4, today:5, upcoming:6, done:7};
     return alerts.sort((a,b) => (sortOrder[a.level] ?? 9) - (sortOrder[b.level] ?? 9) || String(a.dueDate || a.date || '').localeCompare(String(b.dueDate || b.date || '')));
   }
 
@@ -184,9 +259,19 @@
     numeric.sort((a,b) => String(a.date).localeCompare(String(b.date)));
     const values = numeric.map(row => row.numeric);
     const rawMin = Math.min(...values), rawMax = Math.max(...values);
-    const spread = rawMax - rawMin;
-    const margin = spread === 0 ? Math.max(Math.abs(rawMax) * 0.1, 1) : spread * 0.18;
-    const min = rawMin - margin, max = rawMax + margin;
+    // خط/نطاق مرجع المؤسسة يُرسم فقط إذا طابقت وحدته وأساس قياسه الرسم (قاعدة عدم الخلط نفسها)
+    const instRef = options.institutionRef;
+    let refDraw = null, refSkipped = false;
+    if (instRef && instRef.bounds && instRef.ref) {
+      const unitOk = normalizeComparisonText(instRef.ref.unit) === normalizeComparisonText(units[0]);
+      const basisOk = !instRef.ref.basis || normalizeComparisonText(instRef.ref.basis) === normalizeComparisonText(bases[0]);
+      if (unitOk && basisOk) refDraw = instRef; else refSkipped = true;
+    }
+    const refValues = refDraw ? [refDraw.bounds.min, refDraw.bounds.max].filter(v => v !== null) : [];
+    const scaleLo = Math.min(rawMin, ...refValues), scaleHi = Math.max(rawMax, ...refValues);
+    const spread = scaleHi - scaleLo;
+    const margin = spread === 0 ? Math.max(Math.abs(scaleHi) * 0.1, 1) : spread * 0.18;
+    const min = scaleLo - margin, max = scaleHi + margin;
     const x0 = pad.left, x1 = width - pad.right, y0 = pad.top, y1 = height - pad.bottom;
     const x = i => x0 + (numeric.length === 1 ? 0 : i * (x1-x0)/(numeric.length-1));
     const y = v => y1 - ((v-min)/(max-min || 1))*(y1-y0);
@@ -198,8 +283,21 @@
     const points = numeric.map((row,i)=>`${x(i)},${y(row.numeric)}`).join(' ');
     const circles = numeric.map((row,i)=>`<circle cx="${x(i)}" cy="${y(row.numeric)}" r="5" class="chart-point"><title>${esc(row.date)}: ${esc(row.value)} ${esc(row.unit)}</title></circle>`).join('');
     const labels = numeric.map((row,i)=>`<text x="${x(i)}" y="${height-20}" text-anchor="middle" class="chart-axis-label">${esc(row.date)}</text>`).join('');
-    const svg = `<svg class="trend-chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="رسم اتجاه القراءات عبر الزمن">${grid}<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" class="chart-axis"/><polyline points="${points}" class="chart-line"/>${circles}${labels}<text x="${width/2}" y="${height-2}" text-anchor="middle" class="chart-unit-label">${esc(units[0])} · ${esc(bases[0])}</text></svg>`;
-    return {svg, reason:'', count:numeric.length, min:rawMin, max:rawMax, latest:numeric[numeric.length-1].numeric, first:numeric[0].numeric, unit:units[0], basis:bases[0], location:locations[0]};
+    let refMarkup = '';
+    if (refDraw) {
+      const { ref, bounds } = refDraw;
+      const kindLabel = { target: 'هدف المؤسسة', baseline: 'خط أساس الموقع', limit: 'حد من تصريح المؤسسة' }[ref.kind] || 'مرجع المؤسسة';
+      const fmtV = v => v.toLocaleString('en', { maximumFractionDigits: 3 });
+      if (bounds.min !== null && bounds.max !== null) refMarkup += `<rect x="${x0}" y="${y(bounds.max)}" width="${x1 - x0}" height="${Math.max(y(bounds.min) - y(bounds.max), 0)}" class="chart-ref-band"/>`;
+      for (const [value, sign] of [[bounds.max, '≤'], [bounds.min, '≥']]) {
+        if (value === null) continue;
+        const yy = y(value);
+        const valueText = `${sign} ${fmtV(value)}`, labelX = x1 - (valueText.length * 7 + 10);
+        refMarkup += `<line x1="${x0}" y1="${yy}" x2="${x1}" y2="${yy}" class="chart-ref-line"/><text x="${x1}" y="${yy - 6}" text-anchor="end" direction="ltr" class="chart-ref-label">${valueText}</text><text x="${labelX}" y="${yy - 6}" text-anchor="start" direction="rtl" class="chart-ref-label">${kindLabel}</text>`;
+      }
+    }
+    const svg = `<svg class="trend-chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="رسم اتجاه القراءات عبر الزمن">${grid}${refMarkup}<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" class="chart-axis"/><polyline points="${points}" class="chart-line"/>${circles}${labels}<text x="${width/2}" y="${height-2}" text-anchor="middle" class="chart-unit-label">${esc(units[0])} · ${esc(bases[0])}</text></svg>`;
+    return {svg, reason:'', count:numeric.length, min:rawMin, max:rawMax, latest:numeric[numeric.length-1].numeric, first:numeric[0].numeric, unit:units[0], basis:bases[0], location:locations[0], refShown:Boolean(refDraw), refSkipped};
   }
 
   function xmlEscape(value) {
@@ -293,5 +391,5 @@
     setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
 
-  window.AtharMonitoring = {DB_NAME,DB_VERSION,openDatabase,getAll,put,toNumber,normalizeDigits,todayISO,esc,buildAlerts,referenceExceedanceAlert,validateReferenceComparison,svgLineChart,exportXlsx};
+  window.AtharMonitoring = {DB_NAME,DB_VERSION,openDatabase,getAll,put,toNumber,normalizeDigits,todayISO,esc,buildAlerts,evaluateInstitutionRef,institutionRefBounds,referenceExceedanceAlert,validateReferenceComparison,svgLineChart,exportXlsx};
 })();

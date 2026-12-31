@@ -32,21 +32,22 @@
     infoDialog: $('#indicatorInfoDialog'), infoTitle: $('#indicatorInfoTitle'), infoSubtitle: $('#indicatorInfoSubtitle'), infoContent: $('#indicatorInfoContent'), unmappedSection: $('#unmappedReferenceSection'), unmappedCount: $('#unmappedReferenceCount'), unmappedList: $('#unmappedReferenceList'),
     readingDialog: $('#readingDialog'), readingForm: $('#readingForm'), readingTitle: $('#readingDialogTitle'), readingContext: $('#readingDialogContext'), readingReferenceSelect: $('#readingReferenceSelect'),
     chartIndicatorSelect: $('#chartIndicatorSelect'), chartBasisSelect: $('#chartBasisSelect'), chartLocationSelect: $('#chartLocationSelect'), groupChart: $('#groupChart'), groupChartSummary: $('#groupChartSummary'), groupAlerts: $('#groupAlerts'),
-    planDialog: $('#planDialog'), planForm: $('#planForm'), clearPlanBtn: $('#clearPlanBtn')
+    planDialog: $('#planDialog'), planForm: $('#planForm'), clearPlanBtn: $('#clearPlanBtn'),
+    instRefDialog: $('#institutionRefDialog'), instRefForm: $('#instRefForm'), clearInstRefBtn: $('#clearInstRefBtn')
   };
 
   const visualByGroup = {
-    1:{image:'assets/group-air.jpg',accent:'#138DB6',short:'جودة الهواء الخارجي'},
+    1:{image:'assets/photos/air-meter.webp',accent:'#138DB6',short:'جودة الهواء الخارجي'},
     2:{image:'assets/group-emissions.jpg',accent:'#C8792C',short:'مصادر الاحتراق والانبعاث'},
     3:{image:'assets/group-industrial-water.jpg',accent:'#168A9A',short:'خصائص مياه الصرف الصناعي'},
     4:{image:'assets/group-wastewater.jpg',accent:'#347FC4',short:'مياه الصرف والمعالجة'},
-    5:{image:'assets/water.jpg',accent:'#298DBB',short:'مصادر المياه وجودتها'},
+    5:{image:'assets/photos/lake-turquoise.webp',accent:'#298DBB',short:'مصادر المياه وجودتها'},
     6:{image:'assets/card-marine-coastal-20261124.jpg',accent:'#237AA9',short:'المياه البحرية والساحلية'},
     7:{image:'assets/card-environmental-noise-20261124.jpg',accent:'#7B62B9',short:'مستويات الصوت والضوضاء'},
     8:{image:'assets/card-work-environment-20261124.jpg',accent:'#B67A28',short:'ظروف التعرض داخل العمل'},
     9:{image:'assets/waste.jpg',accent:'#31966B',short:'الجمع والفرز والتدوير'},
     10:{image:'assets/card-hazardous-waste-20261124.jpg',accent:'#B64E43',short:'خصائص المخلفات الخطرة'},
-    11:{image:'assets/campus.jpg',accent:'#8B713B',short:'حالة التربة والتلوث الأرضي'},
+    11:{image:'assets/photos/sampling-contaminated-land.webp',accent:'#8B713B',short:'حالة التربة والتلوث الأرضي'},
     12:{image:'assets/solar.jpg',accent:'#B28B25',short:'الطاقة والانبعاثات المناخية'}
   };
 
@@ -62,6 +63,7 @@
     handleDeepLink, renderIndicators, openDatabase, getAll,
     setReferenceTab, openReferenceDialog, openUnmappedReferenceDialog, openIndicatorInfoDialog,
     openReadingDialog, openPlanDialog, savePlan, clearPlan,
+    openInstitutionRefDialog, saveInstitutionRef, clearInstitutionRef,
     prepareInstitutionForm, saveInstitution, saveReading, archiveReading,
     restoreReading, renderGroupAnalytics, renderGroupAlerts
   } = window.AtharGroup.boot(ctx);
@@ -92,6 +94,8 @@
       if (refButton) return openReferenceDialog(refButton.dataset.openReference);
       const addButton = event.target.closest('[data-add-reading]');
       if (addButton) return openReadingDialog(addButton.dataset.addReading);
+      const instRefButton = event.target.closest('[data-set-inst-ref]');
+      if (instRefButton) return openInstitutionRefDialog(instRefButton.dataset.setInstRef);
       const planButton = event.target.closest('[data-set-plan]');
       if (planButton) return openPlanDialog(planButton.dataset.setPlan);
       const editReadingButton = event.target.closest('[data-edit-reading]');
@@ -131,6 +135,13 @@
       catch(error) { $('#planFormStatus').textContent = error.message || 'تعذر حفظ الموعد.'; }
     });
     els.clearPlanBtn.addEventListener('click',async () => { try { await clearPlan(); } catch(error) { $('#planFormStatus').textContent = error.message || 'تعذر إلغاء الموعد.'; } });
+    els.instRefForm.addEventListener('submit',async event => {
+      event.preventDefault();
+      const status = $('#instRefStatus'); status.textContent = 'جارٍ حفظ مرجع المؤسسة…';
+      try { await saveInstitutionRef(new FormData(els.instRefForm)); closeDialog(els.instRefDialog); }
+      catch(error) { status.textContent = error.message || 'تعذر حفظ المرجع.'; }
+    });
+    els.clearInstRefBtn.addEventListener('click',async () => { try { await clearInstitutionRef(); } catch(error) { $('#instRefStatus').textContent = error.message || 'تعذر حذف المرجع.'; } });
     els.readingForm.addEventListener('submit',async event => {
       event.preventDefault();
       const status = $('#readingFormStatus'); status.textContent = 'جارٍ حفظ القراءة…';
@@ -138,7 +149,7 @@
       catch(error) { status.textContent = error.message || 'تعذر حفظ القراءة.'; }
     });
     $$('[data-close-dialog]').forEach(button => button.addEventListener('click',() => closeDialog(document.getElementById(button.dataset.closeDialog))));
-    [els.infoDialog,els.referenceDialog,els.readingDialog,els.institutionDialog,els.planDialog].forEach(dialog => dialog.addEventListener('click',event => {
+    [els.infoDialog,els.referenceDialog,els.readingDialog,els.institutionDialog,els.planDialog,els.instRefDialog].forEach(dialog => dialog.addEventListener('click',event => {
       const rect = dialog.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDialog(dialog);
     }));
@@ -149,9 +160,11 @@
     document.title = `${group.label} | خريطة القراءات البيئية – أثر أخضر`;
     els.hero.style.setProperty('--group-hero-image',`url('${visual.image}')`);
     els.heroPhoto.style.backgroundImage = `url('${visual.image}')`;
-    els.heroPhoto.style.backgroundPosition = group.id === 7 ? 'center 36%' : 'center';
+    els.heroPhoto.style.backgroundPosition = ({1:'center 38%',5:'center 62%',7:'center 36%',11:'center 66%'})[group.id] || 'center';
     els.hero.style.setProperty('--group-accent',visual.accent);
     els.heroIcon.innerHTML = iconSvg(group.icon);
+    const heroBadge = ({2:'carbon',9:'recycle',11:'tree',12:'co2-emission'})[group.id];
+    if (heroBadge) { const b = $('#groupHeroBadge'); b.src = `assets/icons/${heroBadge}.png`; b.hidden = false; }
     els.heroNumber.textContent = `المجموعة ${String(group.id).padStart(2,'0')} · ${visual.short}`;
     els.breadcrumb.textContent = group.label;
     els.title.textContent = group.label;

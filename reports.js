@@ -19,10 +19,10 @@
   function renderKpis(rows,alerts){
     const measured=new Set(rows.map(row=>row.indicatorId)).size;
     const due=alerts.filter(a=>['overdue','today'].includes(a.level)).length;
-    const ref=alerts.filter(a=>['legal','guidance','review'].includes(a.level)).length;
+    const ref=alerts.filter(a=>['legal','guidance','review','institution'].includes(a.level)).length;
     els.kpis.innerHTML=[['القراءات المسجلة',rows.length],['المؤشرات التي لها قراءات',measured],['مواعيد متأخرة / اليوم',due],['تنبيهات مرجعية',ref]].map(([label,value])=>`<article><small>${label}</small><b>${value}</b></article>`).join('');
   }
-  function alertLabel(level){return ({overdue:'متأخر',today:'موعد اليوم',upcoming:'موعد قادم',done:'تم تسجيل القراءة',legal:'تنبيه حد قانوني مسجل',guidance:'تنبيه قيمة إرشادية',review:'مراجعة مرجعية'})[level]||'تنبيه';}
+  function alertLabel(level){return ({overdue:'متأخر',today:'موعد اليوم',upcoming:'موعد قادم',done:'تم تسجيل القراءة',legal:'تنبيه حد قانوني مسجل',guidance:'تنبيه قيمة إرشادية',review:'مراجعة مرجعية',institution:'مراجعة مرجع المؤسسة'})[level]||'تنبيه';}
   function renderAlerts(alerts){
     if(!activeInstitution()){els.alerts.innerHTML='<div class="report-empty">اختر مؤسسة لعرض التنبيهات والمواعيد.</div>';return;}
     if(!alerts.length){els.alerts.innerHTML='<div class="report-empty">لا توجد مواعيد متابعة أو تنبيهات مرجعية مسجلة للمؤسسة حاليًا. أضف موعدًا يدويًا من صفحة المؤشر عند الحاجة.</div>';return;}

@@ -23,17 +23,17 @@
   const getSavedInstitutionId = () => { try { return localStorage.getItem(ACTIVE_INSTITUTION_KEY) || ''; } catch { return ''; } };
   const saveActiveInstitutionId = id => { try { localStorage.setItem(ACTIVE_INSTITUTION_KEY, id || ''); } catch { /* localStorage may be disabled */ } };
   const groupCardVisuals = {
-    1: { image: 'assets/group-air.jpg', accent: '#138DB6', short: 'جودة الهواء الخارجي' },
+    1: { image: 'assets/photos/air-meter.webp', accent: '#138DB6', short: 'جودة الهواء الخارجي' },
     2: { image: 'assets/group-emissions.jpg', accent: '#C8792C', short: 'مصادر الاحتراق والانبعاث' },
     3: { image: 'assets/group-industrial-water.jpg', accent: '#168A9A', short: 'خصائص مياه الصرف الصناعي' },
     4: { image: 'assets/group-wastewater.jpg', accent: '#347FC4', short: 'مياه الصرف والمعالجة' },
-    5: { image: 'assets/water.jpg', accent: '#298DBB', short: 'مصادر المياه وجودتها' },
+    5: { image: 'assets/photos/lake-turquoise.webp', accent: '#298DBB', short: 'مصادر المياه وجودتها' },
     6: { image: 'assets/card-marine-coastal-20261124.jpg', accent: '#237AA9', short: 'المياه البحرية والساحلية', photoAlt: 'صورة البحر والساحل' },
     7: { image: 'assets/card-environmental-noise-20261124.jpg', accent: '#7B62B9', short: 'مستويات الصوت والضوضاء', photoAlt: 'عامل يرتدي واقيات السمع لحماية الأذن من الضوضاء' },
     8: { image: 'assets/card-work-environment-20261124.jpg', accent: '#B67A28', short: 'ظروف التعرض داخل العمل', photoAlt: 'عامل يرتدي معدات الوقاية والقفازات أثناء العمل' },
     9: { image: 'assets/waste.jpg', accent: '#31966B', short: 'الجمع والفرز والتدوير' },
     10: { image: 'assets/card-hazardous-waste-20261124.jpg', accent: '#B64E43', short: 'خصائص المخلفات الخطرة', photoAlt: 'عامل يرتدي بدلة وقاية ويحمل عبوة صفراء للمخلفات الخطرة' },
-    11: { image: 'assets/campus.jpg', accent: '#8B713B', short: 'حالة التربة والتلوث الأرضي' },
+    11: { image: 'assets/photos/sampling-contaminated-land.webp', accent: '#8B713B', short: 'حالة التربة والتلوث الأرضي' },
     12: { image: 'assets/solar.jpg', accent: '#B28B25', short: 'الطاقة والانبعاثات المناخية' }
   };
   const iconPaths = {

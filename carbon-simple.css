@@ -182,3 +182,5 @@
     transform: translate(6px, -1px);
   }
 }
+
+.cs-badge{display:block;width:72px;height:72px;margin-bottom:10px}

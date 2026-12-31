@@ -31,3 +31,5 @@ athar-*.json
 athar_*.json
 *-backup-*.json
 *.backup.json
+node_modules/
+package-lock.json

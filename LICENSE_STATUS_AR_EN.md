@@ -15,3 +15,7 @@
 ## English
 
 This package does not include a `LICENSE` file because no reuse license has been selected yet. Making a repository public does not automatically grant everyone general permission to reuse, modify, or redistribute the software. Choose an appropriate license and add its full text as `LICENSE` at the repository root before describing the project as open source or inviting unrestricted reuse.
+
+## Third-party code / مكتبات خارجية
+- three.js (MIT), GSAP + ScrollTrigger (GreenSock Standard "No Charge" license), Lenis (MIT) and Natural Earth data (public domain) are bundled in `assets/story/story.js`; see `assets/story/THIRD-PARTY-LICENSES.txt`.
+- ISO 14001:2026: the platform links to an externally hosted PDF; the text itself is copyrighted by ISO and is not hosted here.

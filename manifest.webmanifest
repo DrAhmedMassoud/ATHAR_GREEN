@@ -1,0 +1,17 @@
+{
+  "name": "أثر أخضر — منصة الإدارة والرصد البيئي",
+  "short_name": "أثر أخضر",
+  "description": "منصة لإدارة الأداء البيئي ومتابعة القراءات والمراجع والتقارير، ومساعد لنظام ISO 14001.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#073f38",
+  "theme_color": "#073f38",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

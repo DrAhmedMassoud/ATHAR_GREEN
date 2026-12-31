@@ -65,3 +65,10 @@ Athar Green 1.9.1 is a static browser application, not a hosted SaaS backend.
 Different institutions can independently open the same GitHub Pages URL; their browser storage is separate across devices. However, the current release has no login, staff accounts, roles, server-side tenant isolation, central database, or cross-device synchronization. People sharing the same browser profile may access the locally stored institution profiles in that profile.
 
 A true shared multi-tenant service requires a separate backend phase: authentication, a central database, tenant identifiers, database-enforced row-level access policies, isolation tests, backups, and a privacy policy. Those features are not included in this package. The existing browser storage implementation has intentionally been preserved.
+
+
+## مرجع المؤسسة / Institution references
+
+تُحفظ الأهداف وخطوط الأساس وحدود التصاريح التي تدخلها المؤسسة داخل سجلها (الحقل `institutionRefs`) في المتصفح نفسه، وتدخل في النسخة الاحتياطية. هي مراجع داخلية وليست حدودًا قانونية.
+
+Targets, baselines and permit limits entered by an institution are stored inside its record (`institutionRefs`) in the same browser and are included in backups. They are internal references, not legal limits.

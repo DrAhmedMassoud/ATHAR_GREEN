@@ -75,3 +75,29 @@
 @media(max-width:600px){.indicator-info-dialog{padding:20px 14px}.indicator-info-intro p{font-size:13px}.indicator-info-section{padding:12px}.indicator-actions .indicator-info-btn{flex:1 1 100%}}
 
 
+
+/* ===== نموذج المرجع ومرجع المؤسسة (للمؤشرات التي لا حد عامًا لها) ===== */
+.indicator-model{margin-top:10px;padding:10px 12px;border:1px solid #e1ebe5;border-inline-start:4px solid #8fb3a0;border-radius:10px;background:#f8fbf9;font-size:12px;line-height:1.8;color:#4d6559}
+.indicator-model p{margin:4px 0 0}
+.indicator-model .model-tag{display:inline-block;padding:3px 10px;border-radius:20px;background:#e3efe8;color:#2f6a50;font-size:11px;font-weight:800}
+.indicator-model.model-target{border-inline-start-color:#3d9366}
+.indicator-model.model-baseline{border-inline-start-color:#5385a9}
+.indicator-model.model-needs-detail{border-inline-start-color:#bd8b30}
+.indicator-model.model-descriptive{border-inline-start-color:#9aa8a1}
+.inst-ref-line{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:8px;padding:7px 10px;border-radius:8px;background:#fff;color:#35594a}
+.inst-ref-line span{font-weight:800}
+.inst-ref-line.within span{color:#26734e}
+.inst-ref-line.out{background:#fff6e5}.inst-ref-line.out span{color:#936c21}
+.inst-ref-line.muted{color:#7b8981;background:#f5f7f5}
+.indicator-instref-btn{background:#eef6ef;color:#2f6a50}
+.indicator-actions .indicator-instref-btn:disabled{opacity:.45}
+.inst-ref-fields{margin:0;padding:0;border:0;display:grid;gap:12px}.inst-ref-fields[hidden]{display:none}
+.group-alert-card.institution{border-inline-start-color:#5a9a74;background:#f6fbf8}
+
+.group-hero-badge{width:64px;height:64px;object-fit:contain;margin-bottom:10px;padding:6px;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 8px 24px rgba(0,0,0,.18)}.group-hero-badge[hidden]{display:none}
+
+/* خط أو نطاق مرجع المؤسسة في الرسم البياني */
+.chart-ref-line{stroke:#bd8b30;stroke-width:1.7;stroke-dasharray:7 5}
+.chart-ref-band{fill:rgba(61,147,102,.11)}
+.chart-ref-label{font-size:11px;font-weight:800;fill:#8a6a24}
+.chart-ref-note{color:#936c21}
