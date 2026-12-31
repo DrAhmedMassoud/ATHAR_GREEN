@@ -3,6 +3,7 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#073f38" name="theme-color"/>
 <meta content="تفاصيل المؤشرات والقراءات البيئية ومراجعها للمؤسسة أو المنشأة." name="description"/>
@@ -16,7 +17,13 @@
 <script defer="" src="assets/environmental-matrix.js?v=20261124-reference-approval-122"></script>
 <script defer="" src="monitoring-tools.js?v=20261125-no-applicability-gates-1"></script>
 <script defer="" src="assets/indicator-info.js?v=20261124-reference-approval-122"></script>
-<script defer="" src="group.js?v=20261126-ind4"></script>
+<script defer src="assets/group/core.js?v=20261207-split1"></script>
+<script defer src="assets/group/db.js?v=20261207-split1"></script>
+<script defer src="assets/group/references.js?v=20261207-split1"></script>
+<script defer src="assets/group/indicators.js?v=20261207-split1"></script>
+<script defer src="assets/group/forms.js?v=20261207-split1"></script>
+<script defer src="assets/group/analytics.js?v=20261207-split1"></script>
+<script defer="" src="group.js?v=20261207-split1"></script>
 <link href="assets/ui-polish.css?v=20261125-reference-cards-layout-2" rel="stylesheet"/>
 <link href="assets/legal-catalog.css?v=20261124-footer-nav-final-8" rel="stylesheet"/>
 <link href="assets/platform-generalization.css?v=20261124-general-1" rel="stylesheet"/>
@@ -171,7 +178,7 @@
 </dialog>
 <div aria-live="polite" class="toast-region" id="toastRegion"></div>
 <script defer="" src="script.js?v=20261124-info1"></script>
-<script id="footer-year-fallback">document.querySelectorAll("#currentYear").forEach(el=>{el.textContent=String(new Date().getFullYear())});</script>
-<script src="assets/i18n-ui.js"></script><script src="assets/i18n-data.js"></script><script src="assets/i18n.js"></script>
+<script defer src="assets/footer-year.js?v=20261207-csp1"></script>
+<script src="assets/i18n-ui.js"></script><script src="assets/i18n-data.js"></script><script src="assets/i18n-data3.js?v=20261207-en1"></script><script src="assets/i18n.js?v=20261207-en1"></script>
 </body>
 </html>

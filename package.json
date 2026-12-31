@@ -1,0 +1,13 @@
+{
+  "name": "athar-green",
+  "private": true,
+  "description": "أثر أخضر — اختبارات تلقائية للمنطق الحرج (الموقع نفسه ثابت ولا يحتاج بناء).",
+  "scripts": {
+    "check": "python3 tools/check_site.py",
+    "test": "node --test \"tools/tests/*.test.js\""
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.0.0",
+    "jsdom": "^26.0.0"
+  }
+}

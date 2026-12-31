@@ -3,6 +3,7 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#0e5a43" name="theme-color"/>
 <title>المحاضرات | أثر أخضر</title>
@@ -102,7 +103,7 @@
 <div class="lecture-card-title-row"><h3>البصمة الكربونية: المفهوم والقياس والخفض</h3><span class="lecture-count">محاضرة مكتوبة</span></div>
 <p>مفهوم البصمة الكربونية وأنواعها ومصادر الانبعاثات، النطاقات الثلاثة، طرق الحساب، الآثار، استراتيجيات الخفض، وتطبيقاتها في المؤسسات التعليمية ومؤشرات الأداء.</p>
 <div class="lecture-visual-tags">نص مع صور وجداول</div><div class="lecture-topics"><span>النطاقات 1-2-3</span><span>طرق الحساب</span><span>استراتيجيات الخفض</span><span>مؤشرات الأداء</span></div>
-<div class="lecture-actions"><a class="button button-primary" href="lectures/carbon-footprint-lecture.html" rel="noopener" target="_blank">تصفح المحاضرة <span>&nearrow;</span></a></div>
+<div class="lecture-actions"><a class="button button-primary" href="lectures/carbon-footprint-lecture.html" data-href-en="lectures/carbon-footprint-lecture-en.html" rel="noopener" target="_blank">تصفح المحاضرة <span>&nearrow;</span></a></div>
 </div></article>
 </div>
 <div class="lecture-browser-note">
@@ -125,7 +126,7 @@
 <button aria-label="العودة إلى أعلى الصفحة" class="back-to-top" id="backToTop" type="button">&uarr;</button>
 <script src="script.js"></script>
 <script src="assets/resource-library.js?v=20261124-catalog-4"></script>
-<script id="footer-year-fallback">document.querySelectorAll("#currentYear").forEach(el=>{el.textContent=String(new Date().getFullYear())});</script>
-<script src="assets/i18n-ui.js"></script><script src="assets/i18n-data.js"></script><script src="assets/i18n.js"></script>
+<script defer src="assets/footer-year.js?v=20261207-csp1"></script>
+<script src="assets/i18n-ui.js"></script><script src="assets/i18n-data.js"></script><script src="assets/i18n-data3.js?v=20261207-en1"></script><script src="assets/i18n.js?v=20261207-en1"></script>
 </body>
 </html>
